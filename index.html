@@ -234,17 +234,40 @@
 
         .box {
             background: #0a0a0a;
-            border: 1px solid var(--line);
-            padding: 22px;
-            transition: border-color .2s
-        }
+    border: 1px solid var(--line);
+    padding: 22px;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease,
+                box-shadow 0.22s ease,
+                background-color 0.22s ease;
+    will-change: transform;
+}
 
-        .box:hover {
-            border-color: var(--o)
-        }
+.box:hover {
+    transform: translateY(-4px) scale(1.015);
+    border-color: var(--o);
+    background-color: #0f0f0f;
+    box-shadow: 0 10px 24px rgba(255, 122, 0, 0.14);
+}
+
+.box:active {
+    transform: translateY(-1px) scale(0.985);
+    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.22);
+    transition-duration: 0.08s;
+}
+
+a.box.card-link:hover {
+    transform: translateY(-6px) scale(1.025);
+    box-shadow: 0 14px 30px rgba(255, 122, 0, 0.2);
+}
+
+a.box.card-link:active {
+    transform: translateY(-1px) scale(0.975);
+}
+
 
         .box p {
-            margin: 0
+            margin: 0;
         }
 
         .box ul {
