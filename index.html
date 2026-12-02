@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Innov8Tigers - FTC 機械人隊伍</title>
+    <title>Innov8Tigers - FTC Team</title>
     <link
-        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -20,18 +20,31 @@
             padding-bottom: env(safe-area-inset-bottom, 0px)
         }
 
-        * { box-sizing: border-box }
+        * {
+            box-sizing: border-box
+        }
 
         body {
             margin: 0;
             background: #000;
             color: var(--t);
-            font: 17px/1.75 "Barlow", "Noto Sans HK", system-ui, Arial, sans-serif
+            font: 17px/1.65 "Barlow", system-ui, Arial, sans-serif
         }
 
-        a { color: var(--o) }
+        a {
+            color: var(--o)
+        }
 
-        .mono, .logo, nav a, h3, .eyebrow, .tag, .ph, .role, footer, h2::before {
+        .mono,
+        .logo,
+        nav a,
+        h3,
+        .eyebrow,
+        .tag,
+        .ph,
+        .role,
+        footer,
+        h2::before {
             font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace
         }
 
@@ -44,7 +57,9 @@
             pointer-events: none
         }
 
-        header, main, footer {
+        header,
+        main,
+        footer {
             position: relative;
             z-index: 1
         }
@@ -100,7 +115,9 @@
             border-bottom: 2px solid transparent
         }
 
-        nav a:hover { color: #fff }
+        nav a:hover {
+            color: #fff
+        }
 
         nav a.on {
             color: #fff;
@@ -113,7 +130,9 @@
             padding: 40px 20px 80px
         }
 
-        .page { display: none }
+        .page {
+            display: none
+        }
 
         .page.on {
             display: block;
@@ -121,7 +140,9 @@
         }
 
         @keyframes fade {
-            from { opacity: 0 }
+            from {
+                opacity: 0
+            }
         }
 
         h2 {
@@ -195,10 +216,14 @@
             margin-bottom: 16px !important
         }
 
-        .hero .ph { margin: 0 }
+        .hero .ph {
+            margin: 0
+        }
 
         @media(max-width:760px) {
-            .hero { grid-template-columns: 1fr }
+            .hero {
+                grid-template-columns: 1fr
+            }
         }
 
         .grid {
@@ -214,16 +239,26 @@
             transition: border-color .2s
         }
 
-        .box:hover { border-color: var(--o) }
-        .box p { margin: 0 }
+        .box:hover {
+            border-color: var(--o)
+        }
+
+        .box p {
+            margin: 0
+        }
 
         .box ul {
             margin: 0;
             padding-left: 18px
         }
 
-        .box li { margin: 4px 0 }
-        .box li::marker { color: var(--o) }
+        .box li {
+            margin: 4px 0
+        }
+
+        .box li::marker {
+            color: var(--o)
+        }
 
         .role {
             color: var(--o) !important;
@@ -254,7 +289,9 @@
             padding: 10px
         }
 
-        .ph.sq { margin: 0 0 16px }
+        .ph.sq {
+            margin: 0 0 16px
+        }
 
         .robot-image {
             display: block;
@@ -305,13 +342,9 @@
     <header>
         <div class="bar">
             <div class="logo">INNOV8TIGERS</div>
-            <nav id="nav">
-                <a href="#home">主頁</a>
-                <a href="#about">關於我哋</a>
-                <a href="#outreach">社區活動</a>
-                <a href="#seasons">賽季紀錄</a>
-                <a href="#support">Support</a>
-            </nav>
+
+            <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#outreach">Outreach</a><a
+                    href="#seasons">Seasons</a><a href="#support">Support</a></nav>
         </div>
     </header>
     <main>
@@ -319,25 +352,385 @@
         <section class="page" id="home">
             <div class="hero">
                 <div>
-                    <p class="eyebrow">FIRST Tech Challenge · 2026–27 賽季</p>
+                    <p class="eyebrow">FIRST Tech Challenge · 2026–27</p>
                     <h1>Innov8 Tigers</h1>
-                    <p>我哋唔係追隨未來，而係親手創造未來。</p>
+                    <p>We Don’t Follow the Future. We Build It.</p>
                 </div>
-                <div class="ph">隊伍照片</div>
+                <div class="ph">Team image</div>
             </div>
-
-            <h3>我哋嘅使命</h3>
+            <h3>Our Mission Statement</h3>
             <div class="box center">
-                <p>我哋嘅使命係透過由學生主導嘅工程設計、創意解難同團隊合作推動創新。我哋勇於為自己嘅想法負責，透過親身實踐同實驗去學習，並將創意轉化成有意義嘅方案。透過機械人項目同社區活動，我哋希望啟發更多人，令 STEM 教育更加普及。</p>
+                <p>Our mission is to drive innovation through student-led engineering, creative problem-solving, and teamwork. We take ownership of our ideas, learn through hands-on experimentation, and turn our creativity into meaningful solutions. Through robotics and outreach, we strive to inspire others and make STEM accessible to all.</p>
             </div>
-
-            <h3>友善專業精神（Gracious Professionalism）</h3>
+            <h3>Gracious Professionalism</h3>
             <div class="box">
-                <p>喺 Innov8Tigers，<b>友善專業精神（Gracious Professionalism）</b>係我哋一切行動嘅核心。我哋相信，參賽時要全力以赴，同時尊重每一支隊伍、支持其他創新者，亦樂意分享知識，令大家一齊進步。對我哋嚟講，成功唔只係比賽成績，更重要係一齊學習、互相扶持，令 FIRST 社群變得更強大。我哋以老虎嘅鬥志競賽，以友善嘅態度合作！</p>
+                <p>At Innov8Tigers, <b>Gracious Professionalism</b> is at the heart of everything we do. We believe in
+                    competing with passion while treating every team with respect, supporting fellow innovators, and
+                    sharing our knowledge to help everyone grow. For us, success is about learning together, lifting
+                    others up, and making the FIRST community stronger. We compete like Tigers and collaborate with
+                    kindness!</p>
             </div>
-
-            <h3>合作競賽（Coopertition）</h3>
+            <h3>Coopertition</h3>
             <div class="box">
-                <p>喺 Innov8Tigers，<b>合作競賽（Coopertition）</b>代表我哋喺場上全力競爭，同時亦會攜手合作，達成更大嘅目標。我哋相信，即使努力爭取最佳表現，都仍然可以支持其他隊伍、交流想法，並互相學習。透過結合競爭同合作，我哋一齊突破創新嘅界限，幫助整個 FIRST 社群共同進步。</p>
+                <p>At Innov8Tigers, <b>Coopertition</b> means competing fiercely while working together to achieve
+                    something greater. We believe that even as we strive to be our best on the field, there is always an
+                    opportunity to support other teams, share ideas, and learn from one another. By combining
+                    competition with collaboration, we push the boundaries of innovation and help the entire FIRST
+                    community succeed.</p>
             </div>
         </section>
+
+        <section class="page" id="about">
+            <h2 data-n="02 / About">About Us</h2>
+            <h3>Team Introduction</h3>
+            <div class="box">
+                <p>We are Innov8Tigers, a team of passionate students driven by curiosity, creativity, and a shared love
+                    for robotics and innovation. From brainstorming ideas and designing mechanisms to building,
+                    programming, and problem-solving, we take pride in making our robot as a product almost entirely
+                    made of the team's own hard work and collaboration. Almost every aspect of our journey is
+                    student-led, with each member contributing their skills, learning from one another, and growing
+                    together as a team. Beyond the competition field, we strive to inspire others, share our knowledge,
+                    and show that students can turn their ideas into reality.</p><br>
+                <p><b>Team Number:</b> 31816<br><b>Established:</b> 2025<br><b>Location:</b> Bengaluru, India</p>
+            </div>
+            <h3>Our Mission</h3>
+            <div class="box">
+                <p>
+                    At Innov8Tigers, our mission is to innovate with purpose, engineer creative solutions, and inspire
+                    the next generation of problem-solvers. Through robotics, collaboration, and STEM outreach, we
+                    strive to make technology accessible, learn from the world around us, and turn ideas into impact.
+                    Guided by Gracious Professionalism and Coopertition, we believe that true success goes beyond
+                    competition: it lies in growing together, empowering our community, and building a future where
+                    innovation benefits everyone.</p>
+            </div>
+            <h3>Core Values</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Value One: Student-Led Innovation</h4>
+                    <p>We believe the best learning happens when students take the lead, experiment with ideas, and
+                        solve problems independently.</p>
+                </div>
+                <div class="box">
+                    <h4>Value Two: Curiosity</h4>
+                    <p>We believe every challenge is an opportunity to think creatively, explore new ideas, and develop
+                        innovative solutions.</p>
+                </div>
+                <div class="box">
+                    <h4>Value Three: Teamwork & Growth</h4>
+                    <p>We believe collaboration and shared learning help us grow as individuals and achieve more as a
+                        team.</p>
+                </div>
+            </div>
+            <h3>Team Members</h3>
+            <div class="grid" id="members"></div>
+            <h3>Contact Us</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Email</h4>
+                    <p>innov8tigers@stonehill.in</p>
+                </div>
+            </div>
+            <h3>Follow Us</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Instagram</h4>
+                    <p>@innov8tigers<br>Photo sharing</p>
+                </div>
+                <div class="box">
+                    <h4>YouTube</h4>
+                    <p>@innov8tigers<br>Robot videos and match recordings</p>
+                </div>
+                <div class="box">
+                    <h4>Other Platform</h4>
+                    <p>Placeholder handle<br>Updates</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="outreach">
+            <h2 data-n="03 / Outreach">Outreach</h2>
+            <p>Placeholder intro: how Innov8Tigers shares STEM and robotics with our community.</p>
+            <h3>Community Events</h3>
+            <div class="grid">
+                <div class="box">
+                    <div class="ph sq">[ event photo ]</div>
+                    <h4>Honey Day Outreach</h4>
+                    <p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p>
+                </div>
+                <div class="box">
+                    <img class="robot-image" src="images/government_school.png" alt="Students at Stonehill Government School outreach">
+                    <h4>Stonehill Government School</h4>
+                    <p>Collaborated with our local government school to introduce students to robotics and STEM.</p>
+                </div>
+                <div class="box">
+                    <div class="ph sq">[ event photo ]</div>
+                    <h4>Event Title</h4>
+                    <p>Placeholder description of an outreach event, who attended and what the team taught.</p>
+                </div>
+            </div>
+            
+            <h3>Outreach Impact</h3>
+            <div class="grid">
+                <div class="box center">
+                    <h4>2</h4>
+                    <p>Events held</p>
+                </div>
+                <div class="box center">
+                    <h4>15</h4>
+                    <p>Students reached</p>
+                </div>
+                <div class="box center">
+                    <h4>6</h4>
+                    <p>Hours volunteered</p>
+                </div>
+            </div>
+            <h3>Resources We Share</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Learning Resources</h4>
+                    <p>Placeholder: guides, CAD files and code we share with other teams. Coming soon.</p>
+                </div>
+                <div class="box">
+                    <h4>More Resources</h4>
+                    <p>Coming soon.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="seasons">
+            <h2 data-n="04 / Seasons">Season Archives</h2>
+            <div class="grid">
+                <a class="box card-link" href="#seasons">
+                    <div class="ph sq">[ BEETRON robot image ]</div><span class="tag">Current</span>
+                    <h4>2026 – 2027</h4>
+                    <p>Robot: BEETRON</p>
+                </a>
+                <a class="box card-link" href="#seasons">
+                    <img class="robot-image" src="images/Tigress.png" alt="Tigress robot">
+                    <span class="tag">2025</span>
+                    <h4>2025 – DECODE</h4>
+                    <p>Robot: Tigress</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="page" id="support">
+            <h2 data-n="05 / Support">Support Us</h2>
+            <p>Thank you for your interest in Innov8Tigers! Your support helps us keep pursuing excellence.</p>
+            <h3>Sponsorship Support</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Why Sponsor Us?</h4>
+                    <ul>
+                        <li>Support youth STEM education</li>
+                        <li>Help cultivate future engineers</li>
+                        <li>Be mentioned in all of our communications and events</li>
+                        <li>Sponsor logos shown on our website and team apparel</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>How Funds Are Used</h4>
+                    <ul>
+                        <li>Robot parts and materials</li>
+                        <li>Tools and equipment</li>
+                        <li>Registration and travel</li>
+                        <li>Training and outreach</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>How to Sponsor</h4>
+
+                    <p>Contact innov8tigers@stonehill.in for more information on sponsorship opportunities.</p>
+
+                </div>
+            </div>
+            <h3>Technical Guidance</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Areas We Need</h4>
+                    <ul>
+                        <li>Mechanical engineering and CAD</li>
+                        <li>Software and autonomous</li>
+                        <li>Electronics</li>
+                        <li>Project management</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>Guidance Methods</h4>
+                    <ul>
+                        <li>Regular technical exchanges</li>
+                        <li>Advice at key design stages</li>
+                        <li>Code review</li>
+                    </ul>
+                </div>
+                <div class="box">
+                    <h4>What You'll Gain</h4>
+                    <ul>
+                        <li>Work with a passionate student team</li>
+                        <li>Share your expertise</li>
+                        <li>Be mentioned in our communications and events</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Contact Us</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Get in Touch</h4>
+                    <p>Email: innov8tigers@stonehill.in</p>
+                </div>
+                <div class="box">
+                    <h4>Learn More</h4>
+                    <p><a href="#about">→ About Us</a><br><a href="#seasons">→ Season Archives</a><br><a
+                            href="#outreach">→ Outreach</a></p>
+                </div>
+            </div>
+
+            <h3>Thank You for Your Support!</h3>
+            <div class="box center">
+                <p>Every bit of support helps us keep growing in FTC!</p>
+            </div>
+        </section>
+
+    </main>
+    <footer>© Innov8Tigers. Contact: innov8tigers@stonehill.in</footer>
+    <script>
+        (function () {
+            var roles = [
+                ["Shasvat Sridhara", "Captain + Mechanical Lead + Scout", "Leads overall team coordination and strategy, oversees mechanical design and construction, and contributes to scouting"],
+                ["Arush Tiwary", "Co-Captain + Programming Lead", "Supports team coordination, leads robot programming and autonomous development, drives design innovation, manages the team website, and teaches Java"],
+                ["Yash Butani", "Driver + Mechanical Team Member + Acting Outreach Lead", "Operates the robot during matches and contributes to mechanical design and construction. Assists with outreach initiatives"],
+                ["Aarik DSouza", "CAD Lead + Programming Team Member", "Leads CAD modelling and robot design while contributing to programming"],
+                ["Ananya Tayal", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content"],
+                ["Sanskriti Mehta", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content"],
+                ["Ujas Hari", "Outreach Lead", "Leads STEM outreach, community engagement, and initiatives to promote robotics"],
+                ["Prithvi Skandan SureshBabu", "Programming Team Member + Scout Lead", "Contributes to robot programming and leads scouting activities and match analysis"],
+
+                ["Manan Dhingra", "Driver + CAD Member", "Operates the robot during matches and contributes to CAD modelling and robot design"],
+                ["Pranav Iyengar", "Mechanical Team Member + Scout", "Contributes to mechanical design and construction while supporting scouting and match analysis"],
+                ["Samarth (Ganesh) Kumar", "Team Member", "Contributes to robot development, testing, and general team activities"]
+            ];
+            document.getElementById("members").innerHTML = roles.map(function (r) { return '<div class="box"><div class="ph sq">[ photo ]</div><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p>' + r[2] + '</p></div>' }).join("");
+            var ids = ["home", "about", "outreach", "seasons", "support"];
+            function show() {
+                var h = location.hash.slice(1); if (ids.indexOf(h) < 0) h = "home";
+                ids.forEach(function (i) { document.getElementById(i).classList.toggle("on", i === h) });
+                document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + h) });
+                window.scrollTo(0, 0)
+            }
+            window.addEventListener("hashchange", show); show();
+        })();
+
+        (function () {
+            var c = document.getElementById("sky"), x = c.getContext("2d"), W, H, stars = [], comets = [];
+            var cols = ["255,122,0", "255,255,255"];
+            function size() { W = c.width = innerWidth; H = c.height = innerHeight; stars = []; for (var i = 0; i < Math.min(90, W * H / 14000); i++)stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, p: Math.random() * 6, s: Math.random() * .03 + .01, c: cols[Math.floor(Math.random() * cols.length)] }) }
+            function spawn() { var big = Math.random() < .3; comets.push({ x: Math.random() * W * 1.2, y: -20, v: big ? 7 : 4 + Math.random() * 3, a: Math.PI * (.62 + Math.random() * .1), l: big ? 200 : 110, w: big ? 1.8 : 1, c: cols[Math.floor(Math.random() * cols.length)] }) }
+            function draw() {
+                x.clearRect(0, 0, W, H);
+                stars.forEach(function (t) { t.p += t.s; x.fillStyle = "rgba(" + t.c + "," + (.15 + .45 * Math.abs(Math.sin(t.p))) + ")"; x.beginPath(); x.arc(t.x, t.y, t.r, 0, 6.3); x.fill() });
+                if (Math.random() < .008 && comets.length < 2) spawn();
+                comets = comets.filter(function (m) {
+                    m.x += Math.cos(m.a) * m.v; m.y += Math.sin(m.a) * m.v;
+                    var tx = m.x - Math.cos(m.a) * m.l, ty = m.y - Math.sin(m.a) * m.l, g = x.createLinearGradient(m.x, m.y, tx, ty);
+                    g.addColorStop(0, "rgba(" + m.c + ",1)"); g.addColorStop(1, "rgba(" + m.c + ",0)");
+                    x.strokeStyle = g; x.lineWidth = m.w; x.lineCap = "round"; x.beginPath(); x.moveTo(m.x, m.y); x.lineTo(tx, ty); x.stroke();
+                    x.fillStyle = "#fff"; x.beginPath(); x.arc(m.x, m.y, m.w * .8, 0, 6.3); x.fill();
+                    return m.y < H + 250 && m.x > -250
+                });
+                requestAnimationFrame(draw)
+            }
+            addEventListener("resize", size); size(); draw();
+        })();
+    </script>
+    <section class="page" id="decode-2025">
+    <p style="margin: 0 0 24px;">
+        <a href="#seasons" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Season Archives</a>
+    </p>
+
+    <h2 data-n="04 / 2025 — DECODE">Tigress</h2>
+
+    <div class="hero" style="padding-top: 10px;">
+        <div class="box" style="padding: 0; overflow: hidden;">
+            <img class="robot-image" src="images/Tigress.png" alt="Tigress robot" style="margin: 0;">
+        </div>
+        <div>
+            <span class="tag">2025 Season Robot</span>
+            <h4 style="font-size: 1.4rem; margin-bottom: 10px;">Built for DECODE</h4>
+            <p style="max-width: none;">
+                Placeholder: Write a short intro about Tigress, the team's 2025 FIRST Tech Challenge robot designed for the DECODE season.
+            </p>
+        </div>
+    </div>
+
+    <h3>The Story</h3>
+    <div class="box">
+        <p>
+            Placeholder: Write the story behind Tigress—how the team brainstormed, prototyped, iterated through challenges, and competed during the 2025 DECODE season.
+        </p>
+    </div>
+
+    <h3>Robot Specifications</h3>
+    <div class="grid">
+        <div class="box">
+            <h4>Drivetrain</h4>
+            <p>Placeholder: e.g., 4-wheel Mecanum drive with custom aluminum plates.</p>
+        </div>
+        <div class="box">
+            <h4>Intake &amp; Scoring</h4>
+            <p>Placeholder: Describe the active intake, lift, or scoring mechanism.</p>
+        </div>
+        <div class="box">
+            <h4>Autonomous &amp; Sensors</h4>
+            <p>Placeholder: Describe vision, odometry, and autonomous routines.</p>
+        </div>
+    </div>
+
+    <h3>Season Highlights</h3>
+    <div class="box">
+        <ul>
+            <li><b>Competition:</b> Placeholder event name and location</li>
+            <li><b>Key Achievement:</b> Placeholder award, rank, or alliance highlight</li>
+            <li><b>Lessons Learned:</b> Placeholder engineering takeaway carried into BEETRON</li>
+        </ul>
+    </div>
+</section>
+<script>
+    (function () {
+        var main = document.querySelector('main');
+        var decodeSection = document.getElementById('decode-2025');
+
+        if (main && decodeSection) {
+            main.appendChild(decodeSection);
+        }
+
+        document.querySelectorAll('#seasons .card-link').forEach(function (card) {
+            if (card.textContent.indexOf('DECODE') !== -1) {
+                card.setAttribute('href', '#decode-2025');
+            }
+        });
+
+        function syncDecodePage() {
+            var isDecode = location.hash === '#decode-2025';
+            if (decodeSection) {
+                decodeSection.classList.toggle('on', isDecode);
+            }
+            if (isDecode) {
+                document.querySelectorAll('main .page').forEach(function (p) {
+                    if (p.id !== 'decode-2025') p.classList.remove('on');
+                });
+                document.querySelectorAll('#nav a').forEach(function (a) {
+                    a.classList.toggle('on', a.getAttribute('href') === '#seasons');
+                });
+                window.scrollTo(0, 0);
+            }
+        }
+
+        window.addEventListener('hashchange', syncDecodePage);
+        syncDecodePage();
+    })();
+</script>
+
+</body>
+
+</html>
