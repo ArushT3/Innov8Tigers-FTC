@@ -528,12 +528,69 @@ a.box.card-link:active {
                     <h4>2026 – 2027</h4>
                     <p>Robot: BEETRON</p>
                 </a>
-                <a class="box card-link" href="#seasons">
+                <a class="box card-link" href="#decode-2025">
                     <img class="robot-image" src="images/Tigress.png" alt="Tigress robot">
                     <span class="tag">2025</span>
                     <h4>2025 – DECODE</h4>
                     <p>Robot: Tigress</p>
                 </a>
+            </div>
+        </section>
+
+        <section class="page" id="decode-2025">
+            <p style="margin: 0 0 24px;">
+                <a href="#seasons" class="mono"
+                    style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">←
+                    Back to Season Archives</a>
+            </p>
+
+            <h2 data-n="04 / 2025 — DECODE">Tigress Detail Page</h2>
+
+            <div class="hero" style="padding-top: 10px;">
+                <div class="box" style="padding: 0; overflow: hidden;">
+                    <img class="robot-image" src="images/Tigress.png" alt="Tigress robot" style="margin: 0;">
+                </div>
+                <div>
+                    <span class="tag">2025 Season Robot</span>
+                    <h4 style="font-size: 1.4rem; margin-bottom: 10px;">Built for DECODE</h4>
+                    <p style="max-width: none;">
+                        Placeholder: Write a short intro about Tigress, the team's 2025 FIRST Tech Challenge robot
+                        designed for the DECODE season.
+                    </p>
+                </div>
+            </div>
+
+            <h3>The Story</h3>
+            <div class="box">
+                <p>
+                    Placeholder: Write the story behind Tigress—how the team brainstormed, prototyped, iterated through
+                    challenges, and competed during the 2025 DECODE season.
+                </p>
+            </div>
+
+            <h3>Robot Specifications</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Drivetrain</h4>
+                    <p>Placeholder: e.g., 4-wheel Mecanum drive with custom aluminum plates.</p>
+                </div>
+                <div class="box">
+                    <h4>Intake &amp; Scoring</h4>
+                    <p>Placeholder: Describe the active intake, lift, or scoring mechanism.</p>
+                </div>
+                <div class="box">
+                    <h4>Autonomous &amp; Sensors</h4>
+                    <p>Placeholder: Describe vision, odometry, and autonomous routines.</p>
+                </div>
+            </div>
+
+            <h3>Season Highlights</h3>
+            <div class="box">
+                <ul>
+                    <li><b>Competition:</b> Placeholder event name and location</li>
+                    <li><b>Key Achievement:</b> Placeholder award, rank, or alliance highlight</li>
+                    <li><b>Lessons Learned:</b> Placeholder engineering takeaway carried into BEETRON</li>
+                </ul>
             </div>
         </section>
 
@@ -633,11 +690,12 @@ a.box.card-link:active {
                 ["Pranav Iyengar", "Mechanical Team Member + Scout", "Contributes to mechanical design and construction while supporting scouting and match analysis"],
             ];
             document.getElementById("members").innerHTML = roles.map(function (r) { return '<div class="box"><div class="ph sq">[ photo ]</div><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p>' + r[2] + '</p></div>' }).join("");
-            var ids = ["home", "about", "outreach", "seasons", "support"];
+            var ids = ["home", "about", "outreach", "seasons", "decode-2025", "support"];
             function show() {
                 var h = location.hash.slice(1); if (ids.indexOf(h) < 0) h = "home";
                 ids.forEach(function (i) { document.getElementById(i).classList.toggle("on", i === h) });
-                document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + h) });
+                var navHash = h === "decode-2025" ? "#seasons" : "#" + h;
+                document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === navHash) });
                 window.scrollTo(0, 0)
             }
             window.addEventListener("hashchange", show); show();
