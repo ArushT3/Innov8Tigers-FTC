@@ -232,6 +232,9 @@
             gap: 14px
         }
 
+        .event-image-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 26px 0 0 }
+        @media(max-width:600px) { .event-image-pair { grid-template-columns: 1fr } }
+
         .box {
             background: #0a0a0a;
     border: 1px solid var(--line);
@@ -254,6 +257,10 @@
     transform: translateY(-1px) scale(0.985);
     box-shadow: 0 4px 12px rgba(255, 122, 0, 0.22);
     transition-duration: 0.08s;
+}
+
+.box.is-hovered {
+    transform: translateY(-3px) scale(1.008);
 }
 
 a.box.card-link:hover {
@@ -325,38 +332,14 @@ a.box.card-link:active {
             background: #0a0a0a
         }
 
-        /* Click an upload area to choose a photo. The selected photo is previewed in the browser. */
-        .image-upload {
-            aspect-ratio: 4/3;
-            border: 1px dashed #444;
-            background: repeating-linear-gradient(45deg, #0a0a0a 0 10px, #101010 10px 20px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            color: var(--m);
-            text-align: center;
-            padding: 10px
-        }
-
-        .image-upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
-        .image-upload span { font: .72rem/1.5 "IBM Plex Mono", ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase }
-        .image-upload img { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-        .image-upload.has-image span { display: none }
-        .image-upload.has-image img { display: block }
-        .hero .image-upload { margin: 0 }
-        .member-upload { margin: 0 0 16px }
-
-        .sponsor-tier { border-width: 2px; min-height: 260px; display: flex; flex-direction: column; justify-content: center }
-        .sponsor-tier h4 { font: 800 2.8rem/1 "Barlow Condensed", Impact, sans-serif; margin-bottom: 22px }
-        .sponsor-tier .price { font: 800 3.8rem/1 "Barlow Condensed", Impact, sans-serif; color: #fff; margin: 0 0 28px }
-        .sponsor-tier .benefit { border-top: 1px solid var(--line); padding-top: 24px; margin: 0 }
-        .tier-silver { border-color: #aeb4bd }.tier-silver h4 { color: #c6cbd3 }
-        .tier-gold { border-color: #ff7a00 }.tier-gold h4 { color: var(--o); position: relative }
-        .tier-gold h4::before { content: "Most Popular"; position: absolute; bottom: calc(100% + 10px); left: 0; color: #fff; background: var(--o); border-radius: 999px; padding: 5px 12px; font: 500 .65rem "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase }
-        .tier-platinum { border-color: #a000ff }.tier-platinum h4 { color: #b539ff }
+        .sponsor-tier { border-width: 1px; min-height: 240px; display: flex; flex-direction: column; justify-content: center; background: #080808 }
+        .sponsor-tier h4 { font: 600 1.15rem/1.2 "Barlow", system-ui, Arial, sans-serif; margin-bottom: 18px; color: #fff }
+        .sponsor-tier .price { font: 600 1.5rem/1.2 "Barlow", system-ui, Arial, sans-serif; color: #fff; margin: 0 0 24px }
+        .sponsor-tier .benefit { border-top: 1px solid #242424; padding-top: 20px; margin: 0; color: var(--t) }
+        .tier-silver { border-color: #8e98a5 }.tier-silver h4 { color: #fff }
+        .tier-gold { border-color: #b67a42 }.tier-gold h4 { color: #fff }
+        .tier-gold h4::before { display: none }
+        .tier-platinum { border-color: #8f6aad }.tier-platinum h4 { color: #fff }
 
         .card-link {
             display: block;
@@ -412,10 +395,7 @@ a.box.card-link:active {
                     <h1>Innov8 Tigers</h1>
                     <p>We Don’t Follow the Future. We Build It.</p>
                 </div>
-                <label class="image-upload" title="Upload a team image">
-                    <input type="file" accept="image/*" data-image-preview>
-                    <span>Click to upload team image</span><img alt="Innov8Tigers team">
-                </label>
+                <div class="ph">[ Team image ]</div>
             </div>
             <h3>Our Mission Statement</h3>
             <div class="box center">
@@ -441,10 +421,6 @@ a.box.card-link:active {
 
         <section class="page" id="about">
             <h2 data-n="02 / About">About Us</h2>
-            <label class="image-upload" title="Upload an About Us image">
-                <input type="file" accept="image/*" data-image-preview>
-                <span>Click to upload About Us image</span><img alt="Innov8Tigers team">
-            </label>
             <h3>Team Introduction</h3>
             <div class="box">
                 <p>We are Innov8Tigers, a team of passionate students driven by curiosity, creativity, and a shared love
@@ -505,20 +481,20 @@ a.box.card-link:active {
             <h3>Community Events</h3>
             <div class="grid">
                 <a class="box card-link" href="#honeyday-outreach">
-                    <div class="ph sq">[ event photo ]</div>
+                    <div class="ph sq">[ Honey Day photo ]</div>
                     <h4>Honey Day Outreach</h4>
                     <p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p>
                 </a>
                 <a class="box card-link" href="#stonehill-government-school">
-                    <img class="robot-image" src="images/government_school.png" alt="Students at Stonehill Government School outreach">
+                    <div class="ph sq">[ Stonehill Government School photo ]</div>
                     <h4>Stonehill Government School</h4>
                     <p>Collaborated with our local government school to introduce students to robotics and STEM.</p>
                 </a>
-                <div class="box">
+                <a class="box card-link" href="#community-event">
                     <div class="ph sq">[ event photo ]</div>
                     <h4>Event Title</h4>
                     <p>Placeholder description of an outreach event, who attended and what the team taught.</p>
-                </div>
+                </a>
             </div>
             
             <h3>Outreach Impact</h3>
@@ -552,10 +528,10 @@ a.box.card-link:active {
         <section class="page" id="honeyday-outreach">
             <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
             <h2 data-n="03 / Honey Day">Honey Day Outreach</h2>
-            <label class="image-upload" title="Upload a Honey Day photo">
-                <input type="file" accept="image/*" data-image-preview>
-                <span>Click to upload Honey Day photo</span><img alt="Honey Day Outreach">
-            </label>
+            <div class="event-image-pair">
+                <div class="ph">[ Honey Day photo ]</div>
+                <div class="ph">[ Honey Day photo ]</div>
+            </div>
             <h3>What We Did</h3>
             <div class="box"><p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p></div>
             <h3>Event Highlights</h3>
@@ -565,14 +541,27 @@ a.box.card-link:active {
         <section class="page" id="stonehill-government-school">
             <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
             <h2 data-n="03 / Outreach">Stonehill Government School</h2>
-            <label class="image-upload" title="Upload a Stonehill Government School photo">
-                <input type="file" accept="image/*" data-image-preview>
-                <span>Click to upload outreach photo</span><img alt="Stonehill Government School outreach">
-            </label>
+            <div class="event-image-pair">
+                <div class="ph">[ Stonehill Government School photo ]</div>
+                <div class="ph">[ Stonehill Government School photo ]</div>
+            </div>
             <h3>What We Did</h3>
             <div class="box"><p>Collaborated with our local government school to introduce students to robotics and STEM.</p></div>
             <h3>Event Highlights</h3>
             <div class="box"><p>Placeholder: Add activities, photos, attendees, and the impact of this outreach here.</p></div>
+        </section>
+
+        <section class="page" id="community-event">
+            <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
+            <h2 data-n="03 / Outreach">Event Title</h2>
+            <div class="event-image-pair">
+                <div class="ph">[ Event photo ]</div>
+                <div class="ph">[ Event photo ]</div>
+            </div>
+            <h3>What We Did</h3>
+            <div class="box"><p>Placeholder: Add a description of this outreach event, who attended, and what the team taught.</p></div>
+            <h3>Event Highlights</h3>
+            <div class="box"><p>Placeholder: Add the event's activities, outcomes, and impact here.</p></div>
         </section>
 
         <section class="page" id="seasons">
@@ -707,10 +696,6 @@ a.box.card-link:active {
 
         <section class="page" id="support">
             <h2 data-n="05 / Support">Support Us</h2>
-            <label class="image-upload" title="Upload a support page image">
-                <input type="file" accept="image/*" data-image-preview>
-                <span>Click to upload support page image</span><img alt="Support Innov8Tigers">
-            </label>
             <p>Thank you for your interest in Innov8Tigers! Your support helps us keep pursuing excellence.</p>
             <h3>Sponsorship Support</h3>
             <div class="grid">
@@ -810,21 +795,16 @@ a.box.card-link:active {
                 ["Manan Dhingra", "Primary Driver + CAD Member + Mechanical Team Member", "Operates the robot during matches and contributes to CAD modelling and robot design"],
                 ["Pranav Iyengar", "Mechanical Team Member + Scout", "Contributes to mechanical design and construction while supporting scouting and match analysis"],
             ];
-            document.getElementById("members").innerHTML = roles.map(function (r) { return '<div class="box"><label class="image-upload member-upload" title="Upload ' + r[0] + '\'s photo"><input type="file" accept="image/*" data-image-preview><span>Click to upload photo</span><img alt="' + r[0] + '"></label><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p>' + r[2] + '</p></div>' }).join("");
-            document.querySelectorAll("[data-image-preview]").forEach(function (input) {
-                input.addEventListener("change", function () {
-                    var file = input.files && input.files[0];
-                    if (!file) return;
-                    var box = input.closest(".image-upload"), image = box.querySelector("img");
-                    image.src = URL.createObjectURL(file);
-                    box.classList.add("has-image");
-                });
+            document.getElementById("members").innerHTML = roles.map(function (r) { return '<div class="box"><div class="ph sq">[ member photo ]</div><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p>' + r[2] + '</p></div>' }).join("");
+            document.querySelectorAll(".box").forEach(function (box) {
+                box.addEventListener("mouseenter", function () { box.classList.add("is-hovered"); });
+                box.addEventListener("mouseleave", function () { box.classList.remove("is-hovered"); });
             });
-            var ids = ["home", "about", "outreach", "honeyday-outreach", "stonehill-government-school", "seasons", "decode-2025", "beetron-2026", "support"];
+            var ids = ["home", "about", "outreach", "honeyday-outreach", "stonehill-government-school", "community-event", "seasons", "decode-2025", "beetron-2026", "support"];
             function show() {
                 var h = location.hash.slice(1); if (ids.indexOf(h) < 0) h = "home";
                 ids.forEach(function (i) { document.getElementById(i).classList.toggle("on", i === h) });
-                var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" ? "#outreach" : "#" + h);
+                var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" || h === "community-event" ? "#outreach" : "#" + h);
                 document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === navHash) });
                 window.scrollTo(0, 0)
             }
