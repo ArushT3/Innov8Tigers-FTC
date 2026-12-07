@@ -332,6 +332,16 @@ a.box.card-link:active {
             background: #0a0a0a
         }
 
+        .member-image {
+            display: block;
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: center 25%;
+            margin: 0 0 16px;
+            background: #0a0a0a;
+        }
+
         .sponsor-tier { border-width: 1px; min-height: 240px; display: flex; flex-direction: column; justify-content: center; background: #080808 }
         .sponsor-tier h4 { font: 600 1.15rem/1.2 "Barlow", system-ui, Arial, sans-serif; margin-bottom: 18px; color: #fff }
         .sponsor-tier .price { font: 600 1.5rem/1.2 "Barlow", system-ui, Arial, sans-serif; color: #fff; margin: 0 0 24px }
@@ -365,6 +375,28 @@ a.box.card-link:active {
             color: var(--m);
             font-size: .75rem;
             letter-spacing: .06em
+        }
+        
+        .season-robot-image {
+            width: 100%;
+            height: 530px;
+            object-fit: cover;
+            object-position: center;
+            margin: 0 0 16px;
+        }
+
+        .season-image-placeholder {
+            height: 530px;
+            aspect-ratio: auto;
+            margin: 0 0 16px;
+        }
+
+        .government-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            object-position: center;
+            margin: 0 0 16px;
         }
 
         @media (prefers-reduced-motion:reduce) {
@@ -486,10 +518,13 @@ a.box.card-link:active {
                     <p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p>
                 </a>
                 <a class="box card-link" href="#stonehill-government-school">
-                    <div class="ph sq">[ Stonehill Government School photo ]</div>
+                    <img class="government-image" src="images/government_school.png"
+                         alt="Stonehill Government School outreach">
                     <h4>Stonehill Government School</h4>
                     <p>Collaborated with our local government school to introduce students to robotics and STEM.</p>
                 </a>
+                </a>
+
                 <a class="box card-link" href="#community-event">
                     <div class="ph sq">[ event photo ]</div>
                     <h4>Event Title</h4>
@@ -568,12 +603,12 @@ a.box.card-link:active {
             <h2 data-n="04 / Seasons">Season Archives</h2>
             <div class="grid">
                 <a class="box card-link" href="#beetron-2026">
-                    <div class="ph sq">[ BEETRON robot image ]</div><span class="tag">Current</span>
+                    <div class="ph season-image-placeholder">[ BEETRON robot image ]</div><span class="tag">Current</span>
                     <h4>2026 – 2027</h4>
                     <p>Robot: BEETRON</p>
                 </a>
                 <a class="box card-link" href="#decode-2025">
-                    <img class="robot-image" src="images/Tigress.png" alt="Tigress robot">
+                    <img class="season-robot-image" src="images/Tigress.png" alt="Tigress robot">
                     <span class="tag">2025</span>
                     <h4>2025 – DECODE</h4>
                     <p>Robot: Tigress</p>
@@ -783,19 +818,21 @@ a.box.card-link:active {
     <script>
         (function () {
             var roles = [
-                ["Shasvat Sridhara", "Captain + Mechanical Lead + Scout", "Leads overall team coordination and strategy, oversees mechanical design and construction, and contributes to scouting"],
-                ["Arush Tiwary", "Co-Captain + Programming Lead", "Supports team coordination, leads robot programming and autonomous development, drives design innovation, manages the team website, and teaches Java"],
-                ["Yash Butani", "Driver + Mechanical Team Member + Acting Outreach Lead", "Operates the robot during matches and contributes to mechanical design and construction. Leads STEM outreach, community engagement, and initiatives to promote robotics"],
-                ["Aarik DSouza", "CAD Lead + Programming Team Member", "Leads CAD modelling and robot design while contributing to programming"],
-                ["Ananya Tayal", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content"],
-                ["Sanskriti Mehta", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content"],
-                ["Ujas Hari", "Outreach Team Member + Scout", "Assists with outreach in STEM and other initiatives."],
-                ["Prithvi Skandan SureshBabu", "Programming Team Member + Scout Lead", "Contributes to robot programming and leads scouting activities and match analysis"],
+                ["Shasvat Sridhara", "Captain + Mechanical Lead + Scout", "Leads overall team coordination and strategy, oversees mechanical design and construction, and contributes to scouting", "Shasvat-FTC.jpeg"],
+                ["Arush Tiwary", "Co-Captain + Programming Lead", "Supports team coordination, leads robot programming and autonomous development, drives design innovation, manages the team website, and teaches Java", "arush-tiwary.jpg"],
+                ["Yash Butani", "Driver + Mechanical Team Member + Acting Outreach Lead", "Operates the robot during matches and contributes to mechanical design and construction. Leads STEM outreach, community engagement, and initiatives to promote robotics", "Yash-FTC.jpeg"],
+                ["Aarik DSouza", "CAD Lead + Programming Team Member", "Leads CAD modelling and robot design while contributing to programming", "Aarik-FTC.jpeg"],
+                ["Ananya Tayal", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content", "ananya-tayal.jpg"],
+                ["Sanskriti Mehta", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content", "sanskriti-mehta.jpg"],
+                ["Ujas Hari", "Outreach Team Member + Scout", "Assists with outreach in STEM and other initiatives.", "ujas-hari.jpg"],
+                ["Prithvi Skandan SureshBabu", "Programming Team Member + Scout Lead", "Contributes to robot programming and leads scouting activities and match analysis", "Prithvi-FTC.jpeg"],
 
-                ["Manan Dhingra", "Primary Driver + CAD Member + Mechanical Team Member", "Operates the robot during matches and contributes to CAD modelling and robot design"],
-                ["Pranav Iyengar", "Mechanical Team Member + Scout", "Contributes to mechanical design and construction while supporting scouting and match analysis"],
+                ["Manan Dhingra", "Primary Driver + CAD Member + Mechanical Team Member", "Operates the robot during matches and contributes to CAD modelling and robot design", "Manan-FTC.jpeg"],
+                ["Pranav Iyengar", "Mechanical Team Member + Scout", "Contributes to mechanical design and construction while supporting scouting and match analysis", "pranav-iyengar.jpg"],
             ];
-            document.getElementById("members").innerHTML = roles.map(function (r) { return '<div class="box"><div class="ph sq">[ member photo ]</div><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p>' + r[2] + '</p></div>' }).join("");
+            document.getElementById("members").innerHTML = roles.map(function (r) {
+                return '<div class="box"><img class="member-image" src="images/' + r[3] + '" alt="' + r[0] + '"><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p>' + r[2] + '</p></div>';
+            }).join("");
             document.querySelectorAll(".box").forEach(function (box) {
                 box.addEventListener("mouseenter", function () { box.classList.add("is-hovered"); });
                 box.addEventListener("mouseleave", function () { box.classList.remove("is-hovered"); });
