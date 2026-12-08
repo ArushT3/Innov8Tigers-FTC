@@ -4,7 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Innov8Tigers: FTC</title>
+    <title>Innov8Tigers · FTC Team 31816</title>
+    <meta name="description" content="Innov8Tigers, FIRST Tech Challenge team 31816 from Bengaluru, India. Student-led robotics, outreach and our robots Tigress and BEETRON.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Innov8Tigers">
+    <meta property="og:title" content="Innov8Tigers · FTC Team 31816">
+    <meta property="og:description" content="Student-led FIRST Tech Challenge robotics team from Bengaluru, India.">
+    <meta property="og:url" content="https://innov8tigers.in/">
+    <meta property="og:image" content="https://innov8tigers.in/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
         rel="stylesheet">
@@ -90,13 +103,45 @@
             font-size: .9rem
         }
 
-        .logo::before {
-            content: "";
-            display: inline-block;
-            width: 9px;
-            height: 9px;
-            background: var(--o);
-            margin-right: 10px
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none
+        }
+
+        .logo img {
+            width: 34px;
+            height: auto
+        }
+
+        .team-no {
+            color: var(--o);
+            letter-spacing: .08em
+        }
+
+        @media(max-width:760px) {
+            .bar {
+                padding: 10px 16px;
+                gap: 6px
+            }
+
+            header nav {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                width: 100%;
+                gap: 18px;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch
+            }
+
+            header nav::-webkit-scrollbar {
+                display: none
+            }
+
+            header nav a {
+                flex: none
+            }
         }
 
         nav {
@@ -399,6 +444,40 @@ a.box.card-link:active {
             margin: 0 0 16px;
         }
 
+        .sponsor-feature {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 32px;
+            align-items: center;
+            border-color: var(--o)
+        }
+
+        .sponsor-feature h4 {
+            font: 800 clamp(2rem, 5vw, 3rem)/1 "Barlow Condensed", Impact, sans-serif;
+            text-transform: uppercase;
+            margin: 14px 0 8px
+        }
+
+        .sponsor-sub {
+            color: var(--m);
+            font-size: .78rem;
+            letter-spacing: .08em;
+            margin-bottom: 12px !important
+        }
+
+        .sponsor-sign {
+            color: var(--o);
+            font-size: .8rem;
+            margin-top: 14px !important
+        }
+
+        @media(max-width:760px) {
+            .sponsor-feature {
+                grid-template-columns: 1fr;
+                gap: 16px
+            }
+        }
+
         @media (prefers-reduced-motion:reduce) {
             * {
                 animation: none !important;
@@ -412,10 +491,9 @@ a.box.card-link:active {
     <canvas id="sky"></canvas>
     <header>
         <div class="bar">
-            <div class="logo">INNOV8TIGERS</div>
+            <a class="logo" href="#home"><img src="images/logo-small.png" alt="" width="34" height="33">INNOV8TIGERS<span class="team-no">#31816</span></a>
 
-            <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#outreach">Outreach</a><a
-                    href="#seasons">Seasons</a><a href="#support">Support</a></nav>
+            <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#outreach">Outreach</a><a href="#seasons">Seasons</a><a href="#sponsors">Sponsors</a><a href="#support">Support</a></nav>
         </div>
     </header>
     <main>
@@ -423,7 +501,7 @@ a.box.card-link:active {
         <section class="page" id="home">
             <div class="hero">
                 <div>
-                    <p class="eyebrow">FIRST Tech Challenge · 2026–27</p>
+                    <p class="eyebrow">FIRST Tech Challenge · Team 31816 · 2026–27</p>
                     <h1>Innov8 Tigers</h1>
                     <p>We Don’t Follow the Future. We Build It.</p>
                 </div>
@@ -464,16 +542,6 @@ a.box.card-link:active {
                     and show that students can turn their ideas into reality.</p><br>
                 <p><b>Team Number:</b> 31816<br><b>Established:</b> 2025<br><b>Location:</b> Bengaluru, India</p>
             </div>
-            <h3>Our Mission</h3>
-            <div class="box">
-                <p>
-                    At Innov8Tigers, our mission is to innovate with purpose, engineer creative solutions, and inspire
-                    the next generation of problem-solvers. Through robotics, collaboration, and STEM outreach, we
-                    strive to make technology accessible, learn from the world around us, and turn ideas into impact.
-                    Guided by Gracious Professionalism and Coopertition, we believe that true success goes beyond
-                    competition: it lies in growing together, empowering our community, and building a future where
-                    innovation benefits everyone.</p>
-            </div>
             <h3>Core Values</h3>
             <div class="grid">
                 <div class="box">
@@ -498,11 +566,11 @@ a.box.card-link:active {
             <div class="grid">
                 <div class="box">
                     <h4>Instagram</h4>
-                    <p>@innov8tigers<br>Photo sharing</p>
+                    <p><a href="https://www.instagram.com/innov8tigers/" target="_blank" rel="noopener">@innov8tigers</a><br>Photo sharing</p>
                 </div>
                 <div class="box">
                     <h4>YouTube</h4>
-                    <p>@innov8tigers<br>Robot videos and match recordings</p>
+                    <p><a href="https://www.youtube.com/@Innov8Tigers" target="_blank" rel="noopener">@Innov8Tigers</a><br>Robot videos and match recordings</p>
                 </div>
             </div>
         </section>
@@ -513,23 +581,16 @@ a.box.card-link:active {
             <h3>Community Events</h3>
             <div class="grid">
                 <a class="box card-link" href="#honeyday-outreach">
-                    <img class="government-image" src="images/Honey-day.png"
-                         alt="Honey-day">
+                    <img class="government-image" src="images/honey-day.jpg" loading="lazy"
+                         alt="Honey Day outreach">
                     <h4>Honey Day Outreach</h4>
                     <p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p>
                 </a>
                 <a class="box card-link" href="#stonehill-government-school">
-                    <img class="government-image" src="images/government_school.png"
+                    <img class="government-image" src="images/government-school.jpg" loading="lazy"
                          alt="Stonehill Government School outreach">
                     <h4>Stonehill Government School</h4>
                     <p>Collaborated with our local government school to introduce students to robotics and STEM.</p>
-                </a>
-                </a>
-
-                <a class="box card-link" href="#community-event">
-                    <div class="ph sq">[ event photo ]</div>
-                    <h4>Event Title</h4>
-                    <p>Placeholder description of an outreach event, who attended and what the team taught.</p>
                 </a>
             </div>
             
@@ -587,19 +648,6 @@ a.box.card-link:active {
             <div class="box"><p>Placeholder: Add activities, photos, attendees, and the impact of this outreach here.</p></div>
         </section>
 
-        <section class="page" id="community-event">
-            <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
-            <h2 data-n="03 / Outreach">Event Title</h2>
-            <div class="event-image-pair">
-                <div class="ph">[ Event photo ]</div>
-                <div class="ph">[ Event photo ]</div>
-            </div>
-            <h3>What We Did</h3>
-            <div class="box"><p>Placeholder: Add a description of this outreach event, who attended, and what the team taught.</p></div>
-            <h3>Event Highlights</h3>
-            <div class="box"><p>Placeholder: Add the event's activities, outcomes, and impact here.</p></div>
-        </section>
-
         <section class="page" id="seasons">
             <h2 data-n="04 / Seasons">Season Archives</h2>
             <div class="grid">
@@ -609,7 +657,7 @@ a.box.card-link:active {
                     <p>Robot: BEETRON</p>
                 </a>
                 <a class="box card-link" href="#decode-2025">
-                    <img class="season-robot-image" src="images/Tigress.png" alt="Tigress robot">
+                    <img class="season-robot-image" src="images/tigress.jpg" alt="Tigress robot">
                     <span class="tag">2025</span>
                     <h4>2025 – DECODE</h4>
                     <p>Robot: Tigress</p>
@@ -624,11 +672,11 @@ a.box.card-link:active {
                     Back to Season Archives</a>
             </p>
 
-            <h2 data-n="04 / 2025 — DECODE">Tigress Detail Page</h2>
+            <h2 data-n="04 / 2025 — DECODE">Tigress</h2>
 
             <div class="hero" style="padding-top: 10px;">
                 <div class="box" style="padding: 0; overflow: hidden;">
-                    <img class="robot-image" src="images/Tigress.png" alt="Tigress robot" style="margin: 0;">
+                    <img class="robot-image" src="images/tigress.jpg" alt="Tigress robot" style="margin: 0;">
                 </div>
                 <div>
                     <span class="tag">2025 Season Robot</span>
@@ -681,7 +729,7 @@ a.box.card-link:active {
                     Back to Season Archives</a>
             </p>
 
-            <h2 data-n="04 / 2026 – 2027">BEETRON Detail Page</h2>
+            <h2 data-n="04 / 2026 – 2027">BEETRON</h2>
 
             <div class="hero" style="padding-top: 10px;">
                 <div class="box" style="padding: 0; overflow: hidden;">
@@ -730,8 +778,54 @@ a.box.card-link:active {
             </div>
         </section>
 
+        <section class="page" id="sponsors">
+            <h2 data-n="05 / Sponsors">Our Sponsors</h2>
+            <p>Behind every robot we build are people who believe in what students can do. We are deeply grateful to the organisations that make our season possible.</p>
+
+            <h3>2026 – 2027 Season Sponsor</h3>
+            <div class="box sponsor-feature">
+                <div class="sponsor-name">
+                    <span class="tag">Season Sponsor</span>
+                    <h4>Collins Aerospace</h4>
+                    <p class="mono sponsor-sub">An RTX business · Aerospace &amp; defence systems</p>
+                    <p><a href="https://www.collinsaerospace.com/" target="_blank" rel="noopener">collinsaerospace.com →</a></p>
+                </div>
+                <div>
+                    <p>Collins Aerospace designs and builds the technology that keeps aircraft around the world flying safely, from avionics and cabin systems to the engineering that goes into every flight. We are proud and thankful to have them supporting Innov8Tigers this season.</p>
+                </div>
+            </div>
+
+            <h3>How Collins Aerospace Supports Us</h3>
+            <div class="grid">
+                <div class="box">
+                    <h4>Our Registration</h4>
+                    <p>Collins Aerospace covered our FIRST Tech Challenge registration fee for the 2026 – 2027 season. That single contribution is the reason BEETRON gets to compete at all.</p>
+                </div>
+                <div class="box">
+                    <h4>Mentorship</h4>
+                    <p>Engineers from Collins regularly visit our workspace to look over our robot, ask hard questions and share advice drawn from real aerospace work. Their feedback has shaped how we design, test and think.</p>
+                </div>
+                <div class="box">
+                    <h4>Community</h4>
+                    <p>In September, Collins hosted a meetup for the FTC teams they sponsor. We got to see their world up close, meet other teams and swap ideas, which is <b>Coopertition</b> in action.</p>
+                </div>
+            </div>
+
+            <h3>Thank You</h3>
+            <div class="box center">
+                <p>To everyone at Collins Aerospace: thank you for investing your time, expertise and trust in a team of students. You have shown us what engineering looks like beyond the competition field, and we are working hard to make you proud.</p>
+                <p class="mono sponsor-sign">— The Innov8Tigers, FTC Team 31816</p>
+            </div>
+
+            <h3>Join Them</h3>
+            <div class="box">
+                <h4>Become a Sponsor</h4>
+                <p>We would love to welcome more partners who share our passion for STEM. See our <a href="#support">sponsorship tiers</a> or email us at <a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a>.</p>
+            </div>
+        </section>
+
         <section class="page" id="support">
-            <h2 data-n="05 / Support">Support Us</h2>
+            <h2 data-n="06 / Support">Support Us</h2>
             <p>Thank you for your interest in Innov8Tigers! Your support helps us keep pursuing excellence.</p>
             <h3>Sponsorship Support</h3>
             <div class="grid">
@@ -762,7 +856,7 @@ a.box.card-link:active {
                 <div class="box">
                     <h4>How to Sponsor</h4>
 
-                    <p>Contact innov8tigers@stonehill.in for more information on sponsorship opportunities.</p>
+                    <p>Contact <a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a> for more information on sponsorship opportunities.</p>
 
                 </div>
             </div>
@@ -799,11 +893,11 @@ a.box.card-link:active {
             <div class="grid">
                 <div class="box">
                     <h4>Get in Touch</h4>
-                    <p>Email: innov8tigers@stonehill.in</p>
+                    <p>Email: <a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a></p>
                 </div>
                 <div class="box">
                     <h4>Learn More</h4>
-                    <p><a href="#about">→ About Us</a><br><a href="#seasons">→ Season Archives</a><br><a
+                    <p><a href="#about">→ About Us</a><br><a href="#seasons">→ Season Archives</a><br><a href="#sponsors">→ Our Sponsors</a><br><a
                             href="#outreach">→ Outreach</a></p>
                 </div>
             </div>
@@ -815,7 +909,7 @@ a.box.card-link:active {
         </section>
 
     </main>
-    <footer>© Innov8Tigers. Contact: innov8tigers@stonehill.in</footer>
+    <footer>© Innov8Tigers · FTC Team 31816 · <a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a> · <a href="https://www.instagram.com/innov8tigers/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@Innov8Tigers" target="_blank" rel="noopener">YouTube</a></footer>
     <script>
         (function () {
             var roles = [
@@ -841,15 +935,26 @@ a.box.card-link:active {
                 box.addEventListener("mouseenter", function () { box.classList.add("is-hovered"); });
                 box.addEventListener("mouseleave", function () { box.classList.remove("is-hovered"); });
             });
-            var ids = ["home", "about", "outreach", "honeyday-outreach", "stonehill-government-school", "community-event", "seasons", "decode-2025", "beetron-2026", "support"];
+            var ids = ["home", "about", "outreach", "honeyday-outreach", "stonehill-government-school", "seasons", "decode-2025", "beetron-2026", "sponsors", "support"];
             function show() {
                 var h = location.hash.slice(1); if (ids.indexOf(h) < 0) h = "home";
                 ids.forEach(function (i) { document.getElementById(i).classList.toggle("on", i === h) });
-                var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" || h === "community-event" ? "#outreach" : "#" + h);
+                var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" ? "#outreach" : "#" + h);
                 document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === navHash) });
-                window.scrollTo(0, 0)
+                var onLink = document.querySelector("#nav a.on"); if (onLink && onLink.parentNode.scrollWidth > onLink.parentNode.clientWidth) onLink.parentNode.scrollLeft = onLink.offsetLeft - 16;
+                window.scrollTo(0, 0);
+                requestAnimationFrame(function () { window.scrollTo(0, 0) });
+                setTimeout(function () { window.scrollTo(0, 0) }, 0)
             }
-            window.addEventListener("hashchange", show); show();
+            if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest && e.target.closest('a[href^="#"]');
+                if (!a || ids.indexOf(a.getAttribute("href").slice(1)) < 0) return;
+                e.preventDefault();
+                if (location.hash !== a.getAttribute("href")) history.pushState(null, "", a.getAttribute("href"));
+                show()
+            });
+            window.addEventListener("hashchange", show); window.addEventListener("popstate", show); window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0) }, 0) }); show();
         })();
 
         (function () {
