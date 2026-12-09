@@ -1320,6 +1320,19 @@
                     })(t0);
                 })
             }
+            // centre the hero ring on the visible title letters (the h1 box is wider than its wrapped text)
+            function placeRing() {
+                var ring = document.querySelector(".ring"), h1 = document.querySelector(".hero h1");
+                if (!ring || !h1 || !h1.offsetParent) return;
+                var rg = document.createRange(); rg.selectNodeContents(h1);
+                var t = rg.getBoundingClientRect(), box = ring.parentNode.getBoundingClientRect();
+                ring.style.left = (t.left + t.width / 2 - box.left) + "px";
+                ring.style.top = (t.top + t.height / 2 - box.top) + "px"
+            }
+            addEventListener("resize", placeRing);
+            // the heading's lock-in animation widens the letters briefly, so measure again once it settles
+            document.querySelector(".hero h1").addEventListener("animationend", placeRing);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeRing);
             addEventListener("resize", moveInd);
             nav.addEventListener("scroll", moveInd);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
@@ -1330,7 +1343,7 @@
                 var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" ? "#outreach" : "#" + h);
                 document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === navHash) });
                 var onLink = document.querySelector("#nav a.on"); if (onLink && onLink.parentNode.scrollWidth > onLink.parentNode.clientWidth) onLink.parentNode.scrollLeft = onLink.offsetLeft - 16;
-                moveInd(); enter(document.getElementById(h));
+                moveInd(); enter(document.getElementById(h)); placeRing();
                 window.scrollTo(0, 0);
                 requestAnimationFrame(function () { window.scrollTo(0, 0) });
                 setTimeout(function () { window.scrollTo(0, 0) }, 0)
