@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Innov8Tigers website
 
 Team website for **Innov8Tigers**, FIRST Tech Challenge (FTC) team **#31816** from Stonehill International
@@ -8,34 +12,46 @@ The robot code is NOT here. It lives in a separate private repo (`ArushT3/Beetro
 ## How the site is built
 
 - One static file: `index.html` (HTML + inline `<style>` + inline `<script>`). No framework, no build step,
-  no package.json. Preview by opening `index.html` in a browser.
-- Images live in `images/`. Member photos are `images/<Name>-FTC.jpeg`.
+  no package.json, no tests or linter.
+- Preview: `open index.html` (macOS). Everything works over `file://`; no server needed.
+- Images live in `images/`. Most member photos are `images/<FirstName>-FTC.jpeg`.
 - Deployed by GitHub Pages from `main` via `.github/workflows/static.yml`. **Anything merged to `main` goes live.**
+  The workflow uploads the entire repo root (`path: '.'`), so every committed file, including this one and
+  `.DS_Store`, becomes publicly reachable. Don't commit anything that shouldn't be public.
+- Social preview (`og:image`, etc.) in `<head>` uses absolute `https://innov8tigers.in/...` URLs, so changes
+  to those images only show up after deploy.
 
 ### Page structure
 
 It's a single-page app that uses hash routing. Each "page" is a `<section class="page" id="...">`, and only the one
-matching `location.hash` gets the `on` class. When you add a page you must update **both** of these in the
-`<script>` at the bottom:
+matching `location.hash` gets the `on` class (an unknown hash falls back to `home`). A click handler intercepts
+`<a href="#...">` links **only if the id is in `ids`**, so a section missing from `ids` silently won't open.
+
+When you add a page you must update **both** of these in the `<script>` at the bottom:
 - the `ids` array (every section id), and
-- the `navHash` mapping, which keeps sub-pages highlighting their parent nav item (for example
-  `decode-2025` → `#seasons`, `honeyday-outreach` → `#outreach`).
+- the `navHash` expression inside `show()` (a ternary chain, not an object), which keeps sub-pages highlighting
+  their parent nav item (`decode-2025`/`beetron-2026` → `#seasons`, `honeyday-outreach`/
+  `stonehill-government-school` → `#outreach`).
 
 Current sections: `home`, `about`, `outreach`, `honeyday-outreach`, `stonehill-government-school`, `seasons`,
 `decode-2025`, `beetron-2026`, `sponsors`, `support`.
 
-Team members are NOT in the HTML. They're rendered from the `roles` array in the script
-(`[name, role, description, photo filename]`).
+Team members are NOT in the HTML. They're rendered into `#members` from the `roles` array in the script
+(`[name, role, description, photo filename]`). The filename is used as-is (`images/` + filename), so it must
+match the file on disk exactly, including case and extension.
+
+Social links appear in two places: the About section and the `<footer>`. Update both.
 
 ### Style conventions
 
-- Dark theme. Black background with an animated starfield/comet `<canvas id="sky">`, and the accent is orange `--o: #ff7a00`.
+- Dark theme. Black background with an animated starfield/comet `<canvas id="sky">`. CSS variables on `:root`:
+  accent `--o: #ff7a00`, text `--t`, muted `--m`, borders `--line`.
 - Fonts: Barlow (body), Barlow Condensed (headings), IBM Plex Mono (labels, nav, tags).
 - Reuse the existing building blocks instead of inventing new ones: `.box` (card), `.grid` (card grid), `.tag`
   (small orange label), `.hero`, `.ph` (dashed placeholder for missing images), `h3` section labels.
-  Section headings use `<h2 data-n="04 / Seasons">`.
+  Section headings use `<h2 data-n="04 / Seasons">` (the number is the parent nav position).
 - Paragraph breaks inside a `.box` use `</p><br><p>`.
-- Keep it mobile-friendly. Check narrow widths after layout changes.
+- Keep it mobile-friendly. Check narrow widths after layout changes (the nav scrolls horizontally on phones).
 
 ## Content facts
 
@@ -48,11 +64,13 @@ Team members are NOT in the HTML. They're rendered from the `roles` array in the
   full-width card with the "Total funds raised" stat stacked below it, not side by side).
 - Socials: YouTube `@Innov8Tigers`, Instagram link currently `@innov8tigers`. The portfolio says `@innov8_tigers`,
   which hasn't been confirmed yet.
-- Still missing: team hero image, BEETRON photo, `ananya-tayal.jpg` and `sanskriti-mehta.jpg` member photos,
-  2025 competition results, bake sale amount and photo.
+- Still missing: team hero image, BEETRON photo, `ananya-tayal.jpg` and `sanskriti-mehta.jpg` member photos
+  (referenced in `roles` but not in `images/`, so they currently render broken), 2025 competition results,
+  bake sale amount and photo.
 
 ## Working rules
 
 - Work on a branch and open a PR. **Don't push or merge to `main` unless AK explicitly says so.**
 - AK edits in VS Code on a Mac and is fairly new to git, so explain git steps plainly.
-- Don't invent facts (results, awards, numbers). Leave a clear `Placeholder:` instead and ask.
+- Don't invent facts (results, awards, numbers). Leave a clear `Placeholder: ...` line (existing ones are greppable
+  with `grep -n Placeholder: index.html`) and ask.
