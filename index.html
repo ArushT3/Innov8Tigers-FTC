@@ -395,9 +395,12 @@
         }
 
         /* animated circuit ring behind the home headline, drawn from the logo */
+        /* shrink to the text's own width so the ring centres on the words, not the column */
         .hero-copy {
             position: relative;
-            isolation: isolate
+            isolation: isolate;
+            justify-self: start;
+            width: fit-content
         }
 
         .ring {
@@ -407,7 +410,7 @@
             aspect-ratio: 1;
             left: 50%;
             top: 50%;
-            transform: translate(-58%, -50%);
+            transform: translate(-50%, -50%);
             opacity: .5;
             pointer-events: none;
             overflow: visible
@@ -447,7 +450,7 @@
         @keyframes ringIn {
             from {
                 opacity: 0;
-                transform: translate(-58%, -50%) scale(.8) rotate(-40deg)
+                transform: translate(-50%, -50%) scale(.8) rotate(-40deg)
             }
         }
 
@@ -808,7 +811,7 @@
                             <circle cx="200" cy="200" r="88" stroke="#6be0ee" stroke-width="1" stroke-dasharray="80 60 140 273" />
                         </g>
                     </svg>
-                    <p class="eyebrow">FIRST Tech Challenge · Team 31816 · 2026–27</p>
+                    <p class="eyebrow">FIRST Tech Challenge</p>
                     <h1>Innov8 Tigers</h1>
                     <p>We Don’t Follow the Future. We Build It.</p>
                 </div>
