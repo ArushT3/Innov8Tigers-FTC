@@ -775,6 +775,11 @@
             --accent: var(--lime)
         }
 
+        /* team member names stay white (they still take the section colour on hover) */
+        #members .box:not(:hover) h4 {
+            color: #fff
+        }
+
         /* big stat numbers get the same chromatic edge as headings */
         .center h4 {
             text-shadow: -1.5px 0 rgba(107, 224, 238, .45), 1.5px 0 rgba(218, 60, 190, .4)
