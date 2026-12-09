@@ -508,7 +508,7 @@ a.box.card-link:active {
             </div>
             <h3>Our Mission Statement</h3>
             <div class="box center">
-                <p>Our mission is to drive innovation through student-led engineering, creative problem-solving, and teamwork. We take ownership of our ideas, learn through hands-on experimentation, and turn our creativity into meaningful solutions. Through robotics and outreach, we strive to inspire others and make STEM accessible to all.</p>
+                <p>Our mission is to drive innovation through student-led engineering, creative problem-solving, and teamwork. We take ownership of our ideas, learn through hands-on experimentation, and treat every setback as a chance to analyse, iterate and improve. Guided by Gracious Professionalism, we play hard but fair, and through robotics and outreach we strive to inspire students who are new to STEM and show that innovation is for everyone.</p>
             </div>
             <h3>Gracious Professionalism</h3>
             <div class="box">
@@ -674,7 +674,7 @@ a.box.card-link:active {
                     <img class="season-robot-image" src="images/tigress.jpg" alt="Tigress robot">
                     <span class="tag">2025</span>
                     <h4>2025 – DECODE</h4>
-                    <p>Robot: Tigress</p>
+                    <p>Robot: Tigress · Rookie season</p>
                 </a>
             </div>
         </section>
@@ -693,11 +693,14 @@ a.box.card-link:active {
                     <img class="robot-image" src="images/tigress.jpg" alt="Tigress robot" style="margin: 0;">
                 </div>
                 <div>
-                    <span class="tag">2025 Season Robot</span>
+                    <span class="tag">2025 Season Robot · Our Rookie Season</span>
                     <h4 style="font-size: 1.4rem; margin-bottom: 10px;">Built for DECODE</h4>
                     <p style="max-width: none;">
-                        Placeholder: Write a short intro about Tigress, the team's 2025 FIRST Tech Challenge robot
-                        designed for the DECODE season.
+                        DECODE was our very first FIRST Tech Challenge season. Nineteen students from Grades 6 to 11 at
+                        Stonehill International School, Bangalore, came together with mentoring from Collins Aerospace to
+                        design, build and program Tigress, a robot that drives with an arcade drive and scores by
+                        launching balls with a custom motor-driven launcher. After months of designing, building, testing and
+                        improving, we entered competition with a fully completed robot built almost entirely by students.
                     </p>
                 </div>
             </div>
@@ -705,8 +708,31 @@ a.box.card-link:active {
             <h3>The Story</h3>
             <div class="box">
                 <p>
-                    Placeholder: Write the story behind Tigress—how the team brainstormed, prototyped, iterated through
-                    challenges, and competed during the 2025 DECODE season.
+                    At the start of the season, progress was slow. We did not yet have a clear picture of what our robot
+                    should look like or how it would play the game, so we stepped back and studied the problem first. We
+                    analysed the DECODE rules and scoring to work out the core tasks a successful robot had to do, and
+                    those requirements guided every design decision that followed.
+                </p><br>
+                <p>
+                    Next came whiteboard brainstorming sessions where every member pitched mechanism ideas. Instead of
+                    locking in a design straight away, we sketched and compared several concepts, then ran trade-off
+                    and cost–benefit analyses on each subsystem, weighing reliability, complexity, weight, ease of
+                    construction and scoring value. Again and again, simpler mechanisms won because they were more
+                    reliable and took less time to build and tune. We modelled the full robot in CAD to check fit and
+                    clearances before cutting a single part.
+                </p><br>
+                <p>
+                    Once building began, we tested each subsystem on its own before putting it on the robot. Our launcher
+                    is a good example of this trial and error. Our first 3D-printed plastic ramp launched the ball too
+                    steeply and too slowly to reach the target, so we kept experimenting until a wooden ramp gave the
+                    ball exactly the speed it needed. We also replaced the original 19:1 gearing with a 1:1 ratio using
+                    custom 3D-printed gears, based on motor performance calculations, which made the launcher reach
+                    speed more efficiently and shoot more consistently.
+                </p><br>
+                <p>
+                    Programming was the backbone of the robot, and many of us were new to Java and the FTC starter code.
+                    We learned together through peer teaching, shared resources and group debugging sessions, testing
+                    constantly on the Control Hub to check controller inputs, motor RPM and system responses.
                 </p>
             </div>
 
@@ -714,24 +740,39 @@ a.box.card-link:active {
             <div class="grid">
                 <div class="box">
                     <h4>Drivetrain</h4>
-                    <p>Placeholder: e.g., 4-wheel Mecanum drive with custom aluminum plates.</p>
+                    <p>Arcade drive, with forward/back and turning on the joysticks. A slow mode on the left bumper
+                        scales inputs for precise lining up, and a smoothing and ramping algorithm limits sudden power
+                        changes for steadier, more controllable motion.</p>
                 </div>
                 <div class="box">
-                    <h4>Intake &amp; Scoring</h4>
-                    <p>Placeholder: Describe the active intake, lift, or scoring mechanism.</p>
+                    <h4>Launcher</h4>
+                    <p>A motor-driven launcher with custom 3D-printed 1:1 gearing (changed from 19:1) and a wooden launch
+                        ramp. We used projectile-motion calculations to choose a launch angle that gives consistent ball
+                        trajectories.</p>
                 </div>
                 <div class="box">
-                    <h4>Autonomous &amp; Sensors</h4>
-                    <p>Placeholder: Describe vision, odometry, and autonomous routines.</p>
+                    <h4>Control Software</h4>
+                    <p>Written in Java. The launcher runs on a state machine, IDLE → SPIN_UP → FEED → COOLDOWN, so it
+                        only feeds a ball once the launcher reaches target velocity, and one button press fires exactly
+                        one shot. The code covers both the Tele-Op and Autonomous periods.</p>
                 </div>
             </div>
 
             <h3>Season Highlights</h3>
             <div class="box">
                 <ul>
-                    <li><b>Competition:</b> Placeholder event name and location</li>
-                    <li><b>Key Achievement:</b> Placeholder award, rank, or alliance highlight</li>
-                    <li><b>Lessons Learned:</b> Placeholder engineering takeaway carried into BEETRON</li>
+                    <li><b>Rookie Season:</b> Our first ever FTC season, competing with a fully completed, student-built
+                        robot</li>
+                    <li><b>Team:</b> 19 students from Grades 6 to 11 at Stonehill International School, mentored by
+                        engineers from Collins Aerospace, who also provided the kits and tools for our robot</li>
+                    <li><b>Outreach:</b> Hosted a bake sale at our school's STEM day that covered our team's expenses,
+                        and shared brochures about FIRST and FTC with teachers and parents from several schools</li>
+                    <li><b>Social Media:</b> Launched our team Instagram to document milestones and make FTC more
+                        approachable</li>
+                    <li><b>Competition:</b> Placeholder event name, location and result</li>
+                    <li><b>Lessons Learned:</b> Reliability and consistency matter more than maximum theoretical
+                        performance. Simple, dependable mechanisms and features like smoothing, ramping and state-based
+                        control are lessons we are carrying into BEETRON.</li>
                 </ul>
             </div>
         </section>
