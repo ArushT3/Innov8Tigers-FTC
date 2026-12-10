@@ -507,6 +507,9 @@
             gap: 14px
         }
 
+        .event-image-pair img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid var(--line) }
+        .event-image-pair.tall img { aspect-ratio: 3/4 }
+        .wide-image { display: block; width: 100%; aspect-ratio: 21/9; object-fit: cover; margin: 0 0 16px }
         .event-image-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 26px 0 0 }
         @media(max-width:600px) { .event-image-pair { grid-template-columns: 1fr } }
 
@@ -921,7 +924,7 @@
             <div class="grid">
                 <div class="box">
                     <h4>Instagram</h4>
-                    <p><a href="https://www.instagram.com/innov8tigers/" target="_blank" rel="noopener">@innov8tigers</a><br>Photo sharing</p>
+                    <p><a href="https://www.instagram.com/innov8_tigers/" target="_blank" rel="noopener">@innov8_tigers</a><br>Photo sharing</p>
                 </div>
                 <div class="box">
                     <h4>YouTube</h4>
@@ -932,7 +935,7 @@
 
         <section class="page" id="outreach">
             <h2 data-n="03 / Outreach">Outreach</h2>
-            <p>Placeholder intro: how Innov8Tigers shares STEM and robotics with our community.</p>
+            <p>Robotics is more fun when it's shared. Beyond building our robot, we get out into our community: learning from local organisations, teaching younger students to code and design, and raising funds together to keep the team going.</p>
             <h3>Community Events</h3>
             <div class="grid">
                 <a class="box card-link" href="#honeyday-outreach">
@@ -945,36 +948,36 @@
                     <img class="government-image" src="images/government-school.jpg" loading="lazy"
                         alt="Stonehill Government School outreach">
                     <h4>Stonehill Government School</h4>
-                    <p>Collaborated with our local government school to introduce students to robotics and STEM.</p>
+                    <p>Brought FIRST and FTC to our local government school, teaching CAD modelling, 3D printing and Scratch coding to around 75 students.</p>
                 </a>
             </div>
 
             <h3>Outreach Impact</h3>
             <div class="grid">
                 <div class="box center">
-                    <h4>2</h4>
+                    <h4>3</h4>
                     <p>Events held</p>
                 </div>
                 <div class="box center">
-                    <h4>15</h4>
+                    <h4>~75</h4>
                     <p>Students reached</p>
                 </div>
                 <div class="box center">
-                    <h4>6</h4>
+                    <h4>10</h4>
                     <p>Hours volunteered</p>
                 </div>
             </div>
             <h3>Fundraising</h3>
             <div class="grid" style="grid-template-columns: 1fr;">
-                <div class="box">
-                    <div class="ph sq" style="aspect-ratio: 21/9;">[ Bake sale photo ]</div>
+                <a class="box card-link" href="#bake-sale">
+                    <img class="wide-image" src="images/bakesale.jpeg" loading="lazy" alt="Team members selling baked goods and 3D-printed items at the bake sale">
                     <h4>Bake Sale</h4>
-                    <p>We ran a bake sale selling homemade brownies alongside resin cuts made by the team, raising money to fund our robot parts, registration and travel.</p>
-                </div>
+                    <p>We sold donuts and brownies alongside small 3D-printed toys and resin-cut pieces made by the team, raising money for our robot's parts.</p>
+                </a>
             </div>
             <div class="grid" style="grid-template-columns: 1fr; margin-top: 14px;">
                 <div class="box center">
-                    <h4>₹ — 10520</h4>
+                    <h4>₹10,520</h4>
                     <p>Total funds raised</p>
                 </div>
             </div>
@@ -996,26 +999,56 @@
             <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
             <h2 data-n="03 / Honey Day">Honey Day Outreach</h2>
             <div class="event-image-pair">
-                <div class="ph">[ Honey Day photo ]</div>
-                <div class="ph">[ Honey Day photo ]</div>
+                <img src="images/honeyaarik.jpg" loading="lazy" alt="A team member holding up a honeycomb frame covered in bees at the Honey Day farm">
+                <img src="images/honeydayteach.jpg" loading="lazy" alt="A Honey Day team member teaching our students about honey and bees">
             </div>
             <h3>What We Did</h3>
-            <div class="box"><p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p></div>
-            <h3>Event Highlights</h3>
-            <div class="box"><p>Placeholder: Add activities, photos, attendees, and the impact of the Honey Day Outreach here.</p></div>
+            <div class="box">
+                <p>We visited Honey Day, an organisation that manages bee farms and sells many different kinds and flavours of honey. Their team taught us about honey, bees and pollination, a topic that connects directly to this year's FTC BIOBUZZ theme.</p>
+            </div>
+            <h3>Looking Ahead</h3>
+            <div class="box">
+                <p>We plan to collaborate with Honey Day on future projects in biomimicry: designing solutions inspired by the way things work in nature. They shared plenty of ideas with us to get started.</p>
+            </div>
         </section>
 
         <section class="page" id="stonehill-government-school">
             <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
             <h2 data-n="03 / Outreach">Stonehill Government School</h2>
-            <div class="event-image-pair">
-                <div class="ph">[ Stonehill Government School photo ]</div>
-                <div class="ph">[ Stonehill Government School photo ]</div>
+            <div class="event-image-pair tall">
+                <img src="images/scratch1.jpg" loading="lazy" alt="A team member helping a student with Scratch coding on a tablet">
+                <img src="images/scratch2.jpg" loading="lazy" alt="Students working on Scratch coding projects on tablets">
             </div>
             <h3>What We Did</h3>
-            <div class="box"><p>Collaborated with our local government school to introduce students to robotics and STEM.</p></div>
+            <div class="box">
+                <p>We collaborated with our local government school, Stonehill Government School, to bring the ideas of FIRST and FTC to its students. We taught them the basics of CAD modelling and 3D printing, and introduced them to coding with Scratch.</p>
+            </div>
             <h3>Event Highlights</h3>
-            <div class="box"><p>Placeholder: Add activities, photos, attendees, and the impact of this outreach here.</p></div>
+            <div class="box">
+                <ul>
+                    <li><b>Students reached:</b> Around 75</li>
+                    <li><b>Topics:</b> FIRST and FTC, CAD modelling, 3D printing and Scratch coding</li>
+                    <li><b>Goal:</b> To get students interested in STEM fields and in FIRST</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="page" id="bake-sale">
+            <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
+            <h2 data-n="03 / Fundraising">Bake Sale</h2>
+            <div class="event-image-pair">
+                <img src="images/bakesale.jpeg" loading="lazy" alt="Team members selling baked goods and 3D-printed items at the bake sale">
+                <img src="images/bakesale1.jpg" loading="lazy" alt="Brownies and other baked goods on sale at the team's stall">
+            </div>
+            <h3>What We Did</h3>
+            <div class="box">
+                <p>We ran a bake sale to raise funds for our robot's parts. Alongside baked goods, donuts and brownies, we sold small 3D-printed toys and resin-cut pieces that the team made ourselves.</p>
+            </div>
+            <h3>What We Raised</h3>
+            <div class="box center">
+                <h4>₹10,520</h4>
+                <p>Total funds raised for robot parts</p>
+            </div>
         </section>
 
         <section class="page" id="seasons">
@@ -1320,7 +1353,7 @@
         </section>
 
     </main>
-    <footer>© Innov8Tigers · FTC Team 31816 · <a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a> · <a href="https://www.instagram.com/innov8tigers/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@Innov8Tigers" target="_blank" rel="noopener">YouTube</a></footer>
+    <footer>© Innov8Tigers · FTC Team 31816 · <a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a> · <a href="https://www.instagram.com/innov8_tigers/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@Innov8Tigers" target="_blank" rel="noopener">YouTube</a></footer>
     <script>
         (function () {
             var roles = [
@@ -1330,6 +1363,7 @@
                 ["Yash Butani", "Driver + Mechanical Team Member + Acting Outreach Lead", "Operates the robot during matches and contributes to mechanical design and construction. Leads STEM outreach, community engagement, and initiatives to promote robotics", "Yash-FTC.jpeg"],
                 ["Prithvi Skandan SureshBabu", "Programming Team Member + Scout Lead", "Contributes to robot programming and leads scouting activities and match analysis", "Prithvi-FTC.jpeg"],
                 ["Manan Dhingra", "Primary Driver + CAD Member + Mechanical Team Member", "Operates the robot during matches and contributes to CAD modelling and robot design", "Manan-FTC.jpeg"],
+                ["Aarik D'Souza", "CAD Team Member", "Contributes to CAD modelling and robot design", "Aarik-FTC.jpeg"],
 
                 ["Ananya Tayal", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content", "ananya-tayal.jpg"],
                 ["Sanskriti Mehta", "Marketing Co-Lead", "Co-leads team marketing, branding, social media, and promotional content", "sanskriti-mehta.jpg"],
@@ -1356,11 +1390,12 @@
                 header.classList.remove("pulse"); void header.offsetWidth; header.classList.add("pulse");
                 if (still) return;
                 page.querySelectorAll(".center h4").forEach(function (h) {
-                    var end = h.dataset.n || h.textContent.trim(); if (!/^\d+$/.test(end)) return;
-                    h.dataset.n = end; var t0 = performance.now() + 250, dur = 900, to = +end;
+                    // keeps any symbols around the number (₹, ~, +) and its comma grouping
+                    var end = h.dataset.n || h.textContent.trim(), m = end.match(/^(\D*)(\d[\d,]*)(\D*)$/); if (!m) return;
+                    h.dataset.n = end; var t0 = performance.now() + 250, dur = 900, to = +m[2].replace(/,/g, ""), comma = m[2].indexOf(",") >= 0;
                     (function tick(t) {
-                        var k = Math.max(0, Math.min(1, (t - t0) / dur));
-                        h.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+                        var k = Math.max(0, Math.min(1, (t - t0) / dur)), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+                        h.textContent = m[1] + (comma ? v.toLocaleString("en-IN") : v) + m[3];
                         if (k < 1) requestAnimationFrame(tick)
                     })(t0);
                 })
@@ -1381,11 +1416,11 @@
             addEventListener("resize", moveInd);
             nav.addEventListener("scroll", moveInd);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
-            var ids =["home", "about", "outreach", "honeyday-outreach", "stonehill-government-school", "seasons", "decode-2025", "beetron-2026", "sponsors", "support"];
+            var ids =["home", "about", "outreach", "honeyday-outreach", "stonehill-government-school", "bake-sale", "seasons", "decode-2025", "beetron-2026", "sponsors", "support"];
             function show() {
                 var h = location.hash.slice(1); if (ids.indexOf(h) < 0) h = "home";
                 ids.forEach(function (i) { document.getElementById(i).classList.toggle("on", i === h) });
-                var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" ? "#outreach" : "#" + h);
+                var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" || h === "bake-sale" ? "#outreach" : "#" + h);
                 document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === navHash) });
                 var onLink = document.querySelector("#nav a.on"); if (onLink && onLink.parentNode.scrollWidth > onLink.parentNode.clientWidth) onLink.parentNode.scrollLeft = onLink.offsetLeft - 16;
                 moveInd(); enter(document.getElementById(h)); placeRing();

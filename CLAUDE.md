@@ -31,14 +31,17 @@ When you add a page you must update **both** of these in the `<script>` at the b
 - the `ids` array (every section id), and
 - the `navHash` expression inside `show()` (a ternary chain, not an object), which keeps sub-pages highlighting
   their parent nav item (`decode-2025`/`beetron-2026` → `#seasons`, `honeyday-outreach`/
-  `stonehill-government-school` → `#outreach`).
+  `stonehill-government-school`/`bake-sale` → `#outreach`).
 
-Current sections: `home`, `about`, `outreach`, `honeyday-outreach`, `stonehill-government-school`, `seasons`,
+Current sections: `home`, `about`, `outreach`, `honeyday-outreach`, `stonehill-government-school`, `bake-sale`, `seasons`,
 `decode-2025`, `beetron-2026`, `sponsors`, `support`.
 
 Team members are NOT in the HTML. They're rendered into `#members` from the `roles` array in the script
 (`[name, role, description, photo filename]`). The filename is used as-is (`images/` + filename), so it must
 match the file on disk exactly, including case and extension.
+
+iPhone photos often arrive as HEIC files with a `.jpeg` name, and Chrome won't show them. Check with `file images/x.jpeg`,
+convert with `sips -s format jpeg -Z 1600 in.jpeg --out out.jpg`, and resize big photos to about 1600px before committing.
 
 Social links appear in two places: the About section and the `<footer>`. Update both.
 
@@ -60,13 +63,13 @@ Social links appear in two places: the About section and the `<footer>`. Update 
 - **2026–27 season**: robot **BEETRON** (current). Its page is still mostly placeholders.
 - Sponsor: **Collins Aerospace** (the only sponsor). They paid for registration, and engineers mentor the team.
   Don't show the registration amount.
-- Outreach: Honey Day, the Stonehill Government School session, and a bake sale (in a separate **Fundraising** block,
-  full-width card with the "Total funds raised" stat stacked below it, not side by side).
-- Socials: YouTube `@Innov8Tigers`, Instagram link currently `@innov8tigers`. The portfolio says `@innov8_tigers`,
-  which hasn't been confirmed yet.
-- Still missing: team hero image, BEETRON photo, `ananya-tayal.jpg` and `sanskriti-mehta.jpg` member photos
-  (referenced in `roles` but not in `images/`, so they currently render broken), 2025 competition results,
-  bake sale amount and photo.
+- Outreach: Honey Day (bee farm visit tied to the BIOBUZZ theme; future biomimicry collaboration planned), the
+  Stonehill Government School session (~75 students; FIRST/FTC, CAD, 3D printing, Scratch), and a bake sale (donuts,
+  brownies, 3D-printed toys, resin-cut pieces; raised ₹10,520 for robot parts). Each has its own sub-page. The bake
+  sale sits in a separate **Fundraising** block: full-width card with the "Total funds raised" stat stacked below it.
+- Socials: YouTube `@Innov8Tigers`, Instagram `@innov8_tigers` (https://www.instagram.com/innov8_tigers/), confirmed.
+- Still missing: BEETRON photo, `ananya-tayal.jpg` and `sanskriti-mehta.jpg` member photos
+  (referenced in `roles` but not in `images/`, so they currently render broken), 2025 competition results.
 
 ## Working rules
 
