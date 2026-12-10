@@ -67,8 +67,7 @@ Social links appear in two places: the About section and the `<footer>`. Update 
   Stonehill Government School session (~75 students; FIRST/FTC, CAD, 3D printing, Scratch), and a bake sale (donuts,
   brownies, 3D-printed toys, resin-cut pieces; raised ₹10,520 for robot parts). Each has its own sub-page. The bake
   sale sits in a separate **Fundraising** block: full-width card with the "Total funds raised" stat stacked below it.
-- Socials: YouTube `@Innov8Tigers`, Instagram link currently `@innov8tigers`. The portfolio says `@innov8_tigers`,
-  which hasn't been confirmed yet.
+- Socials: YouTube `@Innov8Tigers`, Instagram `@innov8_tigers` (https://www.instagram.com/innov8_tigers/), confirmed.
 - Still missing: BEETRON photo, `ananya-tayal.jpg` and `sanskriti-mehta.jpg` member photos
   (referenced in `roles` but not in `images/`, so they currently render broken), 2025 competition results.
 
