@@ -487,6 +487,14 @@
             margin: 0
         }
 
+        .team-photo {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border: 1px solid var(--line);
+            border-radius: 4px
+        }
+
         @media(max-width:760px) {
             .hero {
                 grid-template-columns: 1fr
@@ -852,7 +860,7 @@
                     <h1>Innov8 Tigers</h1>
                     <p>We Don’t Follow the Future. We Build It.</p>
                 </div>
-                <div class="ph">[ Team image ]</div>
+                <img class="team-photo" src="images/Teamimage.jpeg" alt="Innov8Tigers team">
             </div>
             <h3>Our Mission Statement</h3>
             <div class="box center">
