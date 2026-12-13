@@ -437,11 +437,11 @@
         .ring {
             position: absolute;
             z-index: -1;
-            width: min(599px, 128vw); /* 1.4px per unit of the 428 viewBox */
+            width: min(618px, 132vw);
             aspect-ratio: 1;
             left: 50%;
             top: 50%;
-            transform: translate(-52%, -50%);
+            transform: translate(-52%, -53%);
             opacity: .5;
             pointer-events: none;
             overflow: visible
@@ -481,7 +481,7 @@
         @keyframes ringIn {
             from {
                 opacity: 0;
-                transform: translate(-52%, -50%) scale(.8) rotate(-40deg)
+                transform: translate(-52%, -53%) scale(.8) rotate(-40deg)
             }
         }
 
@@ -492,14 +492,14 @@
             }
 
             .ring {
-                transform: translate(-52%, -50%);
+                transform: translate(-52%, -53%);
                 opacity: .35
             }
 
             @keyframes ringIn {
                 from {
                     opacity: 0;
-                    transform: translate(-52%, -50%) scale(.8) rotate(-40deg)
+                    transform: translate(-52%, -53%) scale(.8) rotate(-40deg)
                 }
             }
         }
