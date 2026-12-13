@@ -402,7 +402,14 @@
         }
 
         #home .hero {
-            padding: 56px 0 40px
+            padding: 44px 0 30px
+        }
+
+        /* tablets: the photo is shorter here, so leave room for the ring above the next heading */
+        @media(min-width:761px) and (max-width:1000px) {
+            #home .hero {
+                padding-bottom: 84px
+            }
         }
 
         #home>h3 {
@@ -430,18 +437,18 @@
         .ring {
             position: absolute;
             z-index: -1;
-            width: clamp(580px, 50vw, 700px);
+            width: min(627px, 134vw); /* 1.4px per unit of the 448 viewBox */
             aspect-ratio: 1;
             left: 50%;
             top: 50%;
-            transform: translate(-53%, -50%);
+            transform: translate(-52%, -50%);
             opacity: .5;
             pointer-events: none;
             overflow: visible
         }
 
         .ring g {
-            transform-origin: 200px 200px;
+            transform-origin: 224px 224px;
             transform-box: view-box
         }
 
@@ -474,7 +481,7 @@
         @keyframes ringIn {
             from {
                 opacity: 0;
-                transform: translate(-53%, -50%) scale(.8) rotate(-40deg)
+                transform: translate(-52%, -50%) scale(.8) rotate(-40deg)
             }
         }
 
@@ -485,15 +492,14 @@
             }
 
             .ring {
-                width: 135vw;
-                transform: translate(-53%, -50%);
+                transform: translate(-52%, -50%);
                 opacity: .35
             }
 
             @keyframes ringIn {
                 from {
                     opacity: 0;
-                    transform: translate(-53%, -50%) scale(.8) rotate(-40deg)
+                    transform: translate(-52%, -50%) scale(.8) rotate(-40deg)
                 }
             }
         }
@@ -501,6 +507,32 @@
         .hero p {
             margin: 0;
             max-width: 34ch
+        }
+
+        /* label + title share one box that hugs the letters, so the label centres on them */
+        .hero-title {
+            width: fit-content
+        }
+
+        .hero-title h1 {
+            width: min-content
+        }
+
+        .hero .hero-label {
+            max-width: none;
+            margin-bottom: 8px;
+            padding-left: .16em; /* balances the trailing letter-spacing */
+            color: var(--o);
+            font-size: .78rem;
+            letter-spacing: .16em;
+            text-align: center;
+            text-transform: uppercase
+        }
+
+        @media(max-width:760px) {
+            .hero-title h1 {
+                width: auto
+            }
         }
 
         .hero .ph {
@@ -858,30 +890,33 @@
         <section class="page" id="home">
             <div class="hero">
                 <div class="hero-copy">
-                    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                    <svg class="ring" viewBox="0 0 448 448" aria-hidden="true" focusable="false">
                         <defs>
-                            <mask id="m-or"><circle cx="200" cy="200" r="142" stroke="#fff" stroke-width="16" fill="none" stroke-dasharray="120 60 70 140 90 80 60 260"/></mask>
-                            <mask id="m-li"><circle cx="200" cy="200" r="118" stroke="#fff" stroke-width="14" fill="none" stroke-dasharray="44 150 38 210 30 270"/></mask>
-                            <mask id="m-pu"><circle cx="200" cy="200" r="102" stroke="#fff" stroke-width="12" fill="none" stroke-dasharray="90 110 60 380"/></mask>
+                            <mask id="m-or"><circle cx="224" cy="224" r="166" pathLength="892" stroke="#fff" stroke-width="16" fill="none" stroke-dasharray="120 60 70 140 90 80 60 260"/></mask>
+                            <mask id="m-li"><circle cx="224" cy="224" r="142" pathLength="741" stroke="#fff" stroke-width="14" fill="none" stroke-dasharray="44 150 38 210 30 270"/></mask>
+                            <mask id="m-pu"><circle cx="224" cy="224" r="126" pathLength="641" stroke="#fff" stroke-width="12" fill="none" stroke-dasharray="90 110 60 380"/></mask>
                         </defs>
                         <g class="r1">
-                            <circle cx="200" cy="200" r="188" stroke="#9e44f7" stroke-width="1.5" stroke-dasharray="150 22 60 30 210 40 90 26 180 40" />
-                            <circle cx="200" cy="12" r="4" fill="#9e44f7" />
-                            <circle cx="388" cy="200" r="4" fill="#ff7a00" />
-                            <circle cx="67" cy="333" r="4" fill="#9e44f7" />
-                            <circle cx="200" cy="200" r="170" stroke="#ff7a00" stroke-width="1.2" stroke-dasharray="60 240 90 300 40 340" />
+                            <circle cx="224" cy="224" r="212" pathLength="1181" stroke="#9e44f7" stroke-width="1.5" stroke-dasharray="150 22 60 30 210 40 90 26 180 40" />
+                            <circle cx="224" cy="12" r="4" fill="#9e44f7" />
+                            <circle cx="436" cy="224" r="4" fill="#ff7a00" />
+                            <circle cx="74" cy="374" r="4" fill="#9e44f7" />
+                            <circle cx="224" cy="224" r="194" pathLength="1068" stroke="#ff7a00" stroke-width="1.2" stroke-dasharray="60 240 90 300 40 340" />
                         </g>
                         <g class="r2">
-                            <circle cx="200" cy="200" r="158" stroke="#6be0ee" stroke-width="2" stroke-dasharray="200 40 120 70 300 63" />
-                            <circle cx="200" cy="200" r="142" stroke="#ff7a00" stroke-width="12" stroke-dasharray="3 4" mask="url(#m-or)" />
+                            <circle cx="224" cy="224" r="182" pathLength="993" stroke="#6be0ee" stroke-width="2" stroke-dasharray="200 40 120 70 300 63" />
+                            <circle cx="224" cy="224" r="166" stroke="#ff7a00" stroke-width="12" stroke-dasharray="3 4" mask="url(#m-or)" />
                         </g>
                         <g class="r3">
-                            <circle cx="200" cy="200" r="118" stroke="#97c44e" stroke-width="10" stroke-dasharray="4 5" mask="url(#m-li)" />
-                            <circle cx="200" cy="200" r="102" stroke="#9e44f7" stroke-width="9" stroke-dasharray="3 4" mask="url(#m-pu)" />
-                            <circle cx="200" cy="200" r="88" stroke="#6be0ee" stroke-width="1" stroke-dasharray="80 60 140 273" />
+                            <circle cx="224" cy="224" r="142" stroke="#97c44e" stroke-width="10" stroke-dasharray="4 5" mask="url(#m-li)" />
+                            <circle cx="224" cy="224" r="126" stroke="#9e44f7" stroke-width="9" stroke-dasharray="3 4" mask="url(#m-pu)" />
+                            <circle cx="224" cy="224" r="112" pathLength="553" stroke="#6be0ee" stroke-width="1" stroke-dasharray="80 60 140 273" />
                         </g>
                     </svg>
-                    <h1>Innov8 Tigers</h1>
+                    <div class="hero-title">
+                        <p class="hero-label mono">FIRST Tech Challenge</p>
+                        <h1>Innov8 Tigers</h1>
+                    </div>
                     <p>We Don’t Follow the Future. We Build It.</p>
                 </div>
                 <img class="team-photo" src="images/Teamimage.jpeg" alt="Innov8Tigers team">
@@ -1421,15 +1456,14 @@
                     })(t0);
                 })
             }
-            // frame the title letters and tagline with the hero ring (the h1 box is wider than its wrapped text);
+            // centre the hero ring on the title letters, and vertically on the whole label/title/tagline block;
             // the small nudge left lives in the .ring transform
             function placeRing() {
                 var ring = document.querySelector(".ring"), h1 = document.querySelector(".hero h1");
                 if (!ring || !h1 || !h1.offsetParent) return;
                 var rg = document.createRange(); rg.selectNodeContents(h1);
                 var t = rg.getBoundingClientRect(), box = ring.parentNode.getBoundingClientRect();
-                ring.style.left = (t.left + t.width / 2 - box.left) + "px";
-                ring.style.top = ((t.top + box.bottom) / 2 - box.top) + "px"
+                ring.style.left = (t.left + t.width / 2 - box.left) + "px"
             }
             addEventListener("resize", placeRing);
             // the heading's lock-in animation widens the letters briefly, so measure again once it settles
