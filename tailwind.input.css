@@ -1,0 +1,9 @@
+@tailwind base;
+
+/* the one part of Tailwind's reset its border utilities rely on */
+@layer base {
+  *, ::before, ::after { border-width: 0; border-style: solid; }
+}
+
+@tailwind components;
+@tailwind utilities;

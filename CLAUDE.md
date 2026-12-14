@@ -11,8 +11,12 @@ The robot code is NOT here. It lives in a separate private repo (`ArushT3/Beetro
 
 ## How the site is built
 
-- One static file: `index.html` (HTML + inline `<style>` + inline `<script>`). No framework, no build step,
-  no package.json, no tests or linter.
+- One page: `index.html` (HTML + inline `<style>` + inline `<script>`) plus `tailwind.css`, a generated Tailwind file.
+  No JS framework, no package.json, no tests or linter.
+- **Tailwind**: after adding or changing a Tailwind class in `index.html`, rebuild and commit `tailwind.css`, or the class
+  does nothing: `npx tailwindcss@3.4.17 -i tailwind.input.css -o tailwind.css --minify`. Never edit `tailwind.css` by hand.
+  Utilities are `!important` (so they beat the inline styles) and Tailwind's reset is off. Don't name your own classes after
+  Tailwind utilities (`ring`, `blur`, `hidden`...): Tailwind will style them too.
 - Preview: `open index.html` (macOS). Everything works over `file://`; no server needed.
 - Images live in `images/`. Most member photos are `images/<FirstName>-FTC.jpeg`.
 - Deployed by GitHub Pages from `main` via `.github/workflows/static.yml`. **Anything merged to `main` goes live.**
@@ -50,10 +54,12 @@ Social links appear in two places: the About section and the `<footer>`. Update 
 - Dark theme. Black background with an animated starfield/comet `<canvas id="sky">`. CSS variables on `:root`:
   accent `--o: #ff7a00`, text `--t`, muted `--m`, borders `--line`.
 - Fonts: Barlow (body), Barlow Condensed (headings), IBM Plex Mono (labels, nav, tags).
-- Reuse the existing building blocks instead of inventing new ones: `.box` (card), `.grid` (card grid), `.tag`
+- Reuse the existing building blocks instead of inventing new ones: `.panels`/`.panel` (home photo strip), `.box` (card), `.grid` (card grid), `.tag`
   (small orange label), `.hero`, `.ph` (dashed placeholder for missing images), `h3` section labels.
   Section headings use `<h2 data-n="04 / Seasons">` (the number is the parent nav position).
 - Paragraph breaks inside a `.box` use `</p><br><p>`.
+- The claw slash (`#claws`, played by `show()` when the page changes) and the claw mark on the mission card are the site's
+  signature. Keep them to those two places.
 - Keep it mobile-friendly. Check narrow widths after layout changes (the nav scrolls horizontally on phones).
 
 ## Content facts
@@ -69,7 +75,7 @@ Social links appear in two places: the About section and the `<footer>`. Update 
   sale sits in a separate **Fundraising** block: full-width card with the "Total funds raised" stat stacked below it.
 - Socials: YouTube `@Innov8Tigers`, Instagram `@innov8_tigers` (https://www.instagram.com/innov8_tigers/), confirmed.
 - Still missing: BEETRON photo, `ananya-tayal.jpg` and `sanskriti-mehta.jpg` member photos
-  (referenced in `roles` but not in `images/`, so they currently render broken), 2025 competition results.
+  (referenced in `roles` but not in `images/`, so the script shows their initials instead), 2025 competition results.
 
 ## Working rules
 

@@ -50,13 +50,19 @@
 
         body {
             margin: 0;
-            background: #000;
+            background:
+                radial-gradient(60vw 50vh at 100% 0%, rgba(45, 23, 60, .55), transparent 70%) fixed,
+                radial-gradient(50vw 45vh at 0% 100%, rgba(255, 122, 0, .06), transparent 70%) fixed,
+                #000;
+            scrollbar-color: #444 #000;
             color: var(--t);
             font: 17px/1.65 "Barlow", system-ui, Arial, sans-serif
         }
 
         a {
-            color: var(--o)
+            color: var(--o);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px
         }
 
         .mono,
@@ -169,7 +175,7 @@
         }
 
         .logo img {
-            width: 34px;
+            width: 42px;
             height: auto;
             transition: transform .5s var(--ease), filter .5s ease
         }
@@ -350,9 +356,9 @@
             display: flex;
             align-items: center;
             gap: 14px;
-            margin: 56px 0 18px;
+            margin: 64px 0 22px;
             color: var(--accent);
-            font-size: .78rem;
+            font-size: .84rem;
             font-weight: 500;
             letter-spacing: .16em;
             text-transform: uppercase
@@ -402,13 +408,19 @@
         }
 
         #home .hero {
-            padding: 44px 0 30px
+            padding: 44px 0 46px
         }
 
         /* tablets: the photo is shorter here, so leave room for the ring above the next heading */
         @media(min-width:761px) and (max-width:1000px) {
             #home .hero {
-                padding-bottom: 84px
+                padding-bottom: 100px
+            }
+        }
+
+        @media(max-width:760px) {
+            #home .hero {
+                padding-bottom: 14px
             }
         }
 
@@ -434,7 +446,7 @@
             width: fit-content
         }
 
-        .ring {
+        .hero-ring {
             position: absolute;
             z-index: -1;
             width: min(618px, 132vw);
@@ -447,28 +459,28 @@
             overflow: visible
         }
 
-        .ring g {
+        .hero-ring g {
             transform-origin: 214px 214px;
             transform-box: view-box
         }
 
-        .ring .r1 {
+        .hero-ring .r1 {
             animation: spin 90s linear infinite
         }
 
-        .ring .r2 {
+        .hero-ring .r2 {
             animation: spin 140s linear infinite reverse
         }
 
-        .ring .r3 {
+        .hero-ring .r3 {
             animation: spin 60s linear infinite
         }
 
-        .ring circle {
+        .hero-ring circle {
             fill: none
         }
 
-        .page.on .ring {
+        .page.on .hero-ring {
             animation: ringIn 1.4s var(--ease) both
         }
 
@@ -491,7 +503,7 @@
                 overflow-x: clip
             }
 
-            .ring {
+            .hero-ring {
                 transform: translate(-52%, -51%);
                 opacity: .35
             }
@@ -544,7 +556,7 @@
             position: relative;
             z-index: 1; /* keep the hero ring behind the photo */
             border: 1px solid var(--line);
-            border-radius: 4px
+            border-radius: 14px
         }
 
         @media(max-width:760px) {
@@ -556,20 +568,21 @@
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px
+            gap: 20px
         }
 
-        .event-image-pair img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid var(--line) }
+        .event-image-pair img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid var(--line); border-radius: 14px }
         .event-image-pair.tall img { aspect-ratio: 3/4 }
         .wide-image { display: block; width: 100%; aspect-ratio: 21/9; object-fit: cover; margin: 0 0 16px }
-        .event-image-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 26px 0 0 }
+        .event-image-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 30px 0 0 }
         @media(max-width:600px) { .event-image-pair { grid-template-columns: 1fr } }
 
         .box {
             position: relative;
-            background: rgba(10, 10, 10, .88);
+            background: linear-gradient(160deg, rgba(24, 21, 27, .92), rgba(9, 9, 10, .92) 60%);
             border: 1px solid var(--line);
-            padding: 22px;
+            border-radius: 14px;
+            padding: 26px;
             transition: transform .3s var(--ease), border-color .25s ease, box-shadow .3s ease, background-color .25s ease
         }
 
@@ -577,7 +590,6 @@
         .box:hover {
             transform: translateY(-4px) scale(1.02);
             border-color: var(--accent);
-            background-color: rgba(14, 14, 14, .94);
             box-shadow: 0 14px 30px -14px var(--accent)
         }
 
@@ -597,12 +609,11 @@
             pointer-events: none;
             opacity: 0;
             transition: opacity .25s ease, inset .3s var(--ease);
-            background:
-                linear-gradient(var(--cyan), var(--cyan)) top left / 14px 2px,
-                linear-gradient(var(--cyan), var(--cyan)) top left / 2px 14px,
-                linear-gradient(var(--cyan), var(--cyan)) bottom right / 14px 2px,
-                linear-gradient(var(--cyan), var(--cyan)) bottom right / 2px 14px;
-            background-repeat: no-repeat
+            border: 2px solid var(--cyan);
+            border-radius: 18px;
+            /* show only the top-left and bottom-right corners of the frame */
+            -webkit-mask: linear-gradient(#000, #000) top left / 30px 30px no-repeat, linear-gradient(#000, #000) bottom right / 30px 30px no-repeat;
+            mask: linear-gradient(#000, #000) top left / 30px 30px no-repeat, linear-gradient(#000, #000) bottom right / 30px 30px no-repeat
         }
 
         a.box.card-link:hover,
@@ -688,6 +699,7 @@
         .ph {
             aspect-ratio: 4/3;
             border: 1px dashed rgba(158, 68, 247, .45);
+            border-radius: 14px;
             background:
                 radial-gradient(rgba(158, 68, 247, .28) 1px, transparent 1.6px) 0 0 / 16px 16px,
                 radial-gradient(120% 90% at 50% 40%, rgba(45, 23, 60, .65), #070509);
@@ -865,20 +877,191 @@
                 rgba(10, 10, 10, .9)
         }
 
+        /* tiger claws: three slashes rip across the screen when the page changes */
+        #claws {
+            position: fixed;
+            inset: 0;
+            z-index: 6;
+            overflow: hidden;
+            pointer-events: none;
+            visibility: hidden
+        }
+
+        #claws.go {
+            visibility: visible
+        }
+
+        /* tilt the group, not each claw: the animation moves each claw's transform-origin */
+        #claws div {
+            position: absolute;
+            inset: -30vh 0;
+            transform: rotate(24deg)
+        }
+
+        #claws i {
+            position: absolute;
+            top: 0;
+            left: calc(50% + var(--x));
+            width: clamp(34px, 6vw, 92px);
+            height: 100%;
+            background: var(--c);
+            clip-path: polygon(62% 0, 80% 22%, 100% 48%, 76% 78%, 30% 100%, 34% 74%, 0 46%, 40% 20%)
+        }
+
+        #claws.go i {
+            animation: claw .62s cubic-bezier(.7, 0, .2, 1) var(--d) both
+        }
+
+        @keyframes claw {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top
+            }
+
+            48% {
+                transform: scaleY(1);
+                transform-origin: top
+            }
+
+            52% {
+                transform: scaleY(1);
+                transform-origin: bottom
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom
+            }
+        }
+
+        /* the same claw mark, resting on the mission card */
+        .claw-mark {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: auto;
+            pointer-events: none
+        }
+
+        .claw-mark path {
+            transform-box: fill-box;
+            transform-origin: top;
+            transition: transform .5s var(--ease)
+        }
+
+        .box:hover .claw-mark path {
+            transform: scaleY(1.12)
+        }
+
+        /* home photo panels: the one you point at opens up */
+        .panels {
+            display: flex;
+            gap: 12px;
+            height: 440px
+        }
+
+        .panel {
+            position: relative;
+            flex: 1 1 0;
+            min-width: 0;
+            overflow: hidden;
+            border-radius: 14px;
+            color: #fff;
+            text-decoration: none;
+            transition: flex-grow .6s var(--ease)
+        }
+
+        .panel:first-child {
+            flex-grow: 2.6
+        }
+
+        .panels:hover .panel,
+        .panels:focus-within .panel {
+            flex-grow: 1
+        }
+
+        .panels .panel:hover,
+        .panels .panel:focus-visible {
+            flex-grow: 2.6
+        }
+
+        .panel img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(.75) brightness(.8);
+            transition: filter .4s ease
+        }
+
+        .panel:hover img,
+        .panel:focus-visible img {
+            filter: none
+        }
+
+        .panel span {
+            position: absolute;
+            inset: auto 0 0;
+            padding: 90px 20px 18px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, .88));
+            font: 800 1.9rem/1 "Barlow Condensed", Impact, sans-serif
+        }
+
+        .panel::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 5px;
+            background: var(--c);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .5s var(--ease)
+        }
+
+        .panel:hover::after,
+        .panel:focus-visible::after {
+            transform: scaleX(1)
+        }
+
+        @media(max-width:760px) {
+            .panels {
+                flex-direction: column;
+                height: auto
+            }
+
+            .panel,
+            .panel:first-child {
+                flex: none;
+                height: 170px
+            }
+
+            .panel::after {
+                transform: none
+            }
+        }
+
         @media (prefers-reduced-motion:reduce) {
+            #claws {
+                display: none
+            }
+
             * {
                 animation: none !important;
                 transition: none !important
             }
         }
     </style>
+    <link rel="stylesheet" href="tailwind.css">
 </head>
 
 <body>
     <canvas id="sky"></canvas>
+    <div id="claws" aria-hidden="true"><div><i style="--c:var(--p);--x:-17vw;--d:0s"></i><i style="--c:var(--o);--x:-3vw;--d:.06s"></i><i style="--c:var(--cyan);--x:11vw;--d:.12s"></i></div></div>
     <header>
         <div class="bar">
-            <a class="logo" href="#home"><img src="images/logo-small.png" alt="" width="34" height="33"><span class="brand"><span>INNOV8TIGERS <span class="team-no">#31816</span></span><span class="brand-sub">FIRST Tech Challenge Team</span></span></a>
+            <a class="logo" href="#home"><img src="images/logo-small.png?v=2" alt="" width="42" height="43"><span class="brand"><span>INNOV8TIGERS <span class="team-no">#31816</span></span><span class="brand-sub">FIRST Tech Challenge Team</span></span></a>
 
             <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#outreach">Outreach</a><a href="#seasons">Seasons</a><a href="#sponsors">Sponsors</a><a href="#support">Support</a></nav>
         </div>
@@ -888,7 +1071,7 @@
         <section class="page" id="home">
             <div class="hero">
                 <div class="hero-copy">
-                    <svg class="ring" viewBox="0 0 428 428" aria-hidden="true" focusable="false">
+                    <svg class="hero-ring" viewBox="0 0 428 428" aria-hidden="true" focusable="false">
                         <defs>
                             <mask id="m-or"><circle cx="214" cy="214" r="156" pathLength="892" stroke="#fff" stroke-width="22" fill="none" stroke-dasharray="150 40 95 110 120 60 85 232"/></mask>
                             <mask id="m-li"><circle cx="214" cy="214" r="132" pathLength="741" stroke="#fff" stroke-width="19" fill="none" stroke-dasharray="66 128 58 190 50 249"/></mask>
@@ -917,39 +1100,61 @@
                 <img class="team-photo" src="images/Teamimage.jpeg" alt="Innov8Tigers team">
             </div>
             <h3>Our Mission Statement</h3>
-            <div class="box center">
-                <p>Our mission is to drive innovation through student-led engineering, creative problem-solving, and teamwork. We take ownership of our ideas, learn through hands-on experimentation, and treat every setback as a chance to analyse, iterate and improve. Guided by Gracious Professionalism, we play hard but fair, and through robotics and outreach we strive to inspire students who are new to STEM and show that innovation is for everyone.</p>
+            <div class="box overflow-hidden p-7 md:p-12">
+                <svg class="claw-mark hidden lg:block" viewBox="0 0 300 320" aria-hidden="true" focusable="false">
+                    <path fill="#9e44f7" d="M150 -10 C146 90 112 190 48 292 C80 190 104 90 118 -10Z" />
+                    <path fill="#ff7a00" d="M226 -10 C222 110 180 226 104 336 C146 214 176 100 190 -10Z" />
+                    <path fill="#6be0ee" d="M296 -10 C292 90 258 190 194 292 C226 190 250 90 264 -10Z" />
+                </svg>
+                <p class="relative max-w-[54ch] text-[1.15rem] leading-relaxed text-white md:text-[1.4rem]">Our mission is to drive innovation through student-led engineering, creative problem-solving, and teamwork. We take ownership of our ideas, learn through hands-on experimentation, and treat every setback as a chance to analyse, iterate and improve. Guided by Gracious Professionalism, we play hard but fair, and through robotics and outreach we strive to inspire students who are new to STEM and show that innovation is for everyone.</p>
             </div>
-            <h3>Gracious Professionalism</h3>
-            <div class="box">
+            <div class="grid-cols-2 gap-6 md:grid">
+                <div class="flex flex-col [--accent:var(--p-text)]">
+                    <h3>Gracious Professionalism</h3>
+                    <div class="box flex-1">
                 <p>At Innov8Tigers, <b>Gracious Professionalism</b> is at the heart of everything we do. We believe in
                     competing with passion while treating every team with respect, supporting fellow innovators, and
                     sharing our knowledge to help everyone grow. For us, success is about learning together, lifting
                     others up, and making the FIRST community stronger. We compete like Tigers and collaborate with
                     kindness!</p>
             </div>
-            <h3>Coopertition</h3>
-            <div class="box">
+                </div>
+                <div class="flex flex-col [--accent:var(--cyan)]">
+                    <h3>Coopertition</h3>
+                    <div class="box flex-1">
                 <p>At Innov8Tigers, <b>Coopertition</b> means competing fiercely while working together to achieve
                     something greater. We believe that even as we strive to be our best on the field, there is always an
                     opportunity to support other teams, share ideas, and learn from one another. By combining
                     competition with collaboration, we push the boundaries of innovation and help the entire FIRST
                     community succeed.</p>
             </div>
+                </div>
+            </div>
+            <h3 class="[--accent:var(--lime)]">See what we do</h3>
+            <div class="panels">
+                <a class="panel" href="#honeyday-outreach" style="--c:var(--o)"><img src="images/honeyaarik.jpg" loading="lazy" alt=""><span>Honey Day Outreach</span></a>
+                <a class="panel" href="#stonehill-government-school" style="--c:var(--p)"><img src="images/scratch1.jpg" loading="lazy" alt=""><span>Stonehill Government School</span></a>
+                <a class="panel" href="#bake-sale" style="--c:var(--cyan)"><img src="images/bakesale.jpeg" loading="lazy" alt=""><span>Bake Sale</span></a>
+                <a class="panel" href="#decode-2025" style="--c:var(--lime)"><img src="images/tigress.jpg" loading="lazy" alt=""><span>Tigress</span></a>
+            </div>
         </section>
 
         <section class="page" id="about">
             <h2 data-n="02 / About">About Us</h2>
             <h3>Team Introduction</h3>
-            <div class="box">
+            <div class="box grid gap-8 md:grid-cols-[1.7fr_1fr] md:items-center md:gap-12 md:p-10">
                 <p>We are Innov8Tigers, a team of passionate students driven by curiosity, creativity, and a shared love
                     for robotics and innovation. From brainstorming ideas and designing mechanisms to building,
                     programming, and problem-solving, we take pride in making our robot as a product almost entirely
                     made of the team's own hard work and collaboration. Almost every aspect of our journey is
                     student-led, with each member contributing their skills, learning from one another, and growing
                     together as a team. Beyond the competition field, we strive to inspire others, share our knowledge,
-                    and show that students can turn their ideas into reality.</p><br>
-                <p><b>Team Number:</b> 31816<br><b>Established:</b> 2025<br><b>Location:</b> Bengaluru, India</p>
+                    and show that students can turn their ideas into reality.</p>
+                <dl class="m-0 grid gap-5 border-0 border-t border-solid border-line pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+                    <div><dt class="text-[.95rem]">Team Number</dt><dd class="m-0 font-display text-6xl font-extrabold leading-none text-tiger">31816</dd></div>
+                    <div><dt class="text-[.95rem]">Established</dt><dd class="m-0 font-display text-4xl font-bold leading-none text-white">2025</dd></div>
+                    <div><dt class="text-[.95rem]">Location</dt><dd class="m-0 font-display text-4xl font-bold leading-none text-white">Bengaluru, India</dd></div>
+                </dl>
             </div>
             <h3>Core Values</h3>
             <div class="grid">
@@ -970,7 +1175,7 @@
                 </div>
             </div>
             <h3>Team Members</h3>
-            <div class="grid" id="members"></div>
+            <div class="grid grid-cols-[repeat(auto-fill,minmax(235px,1fr))]" id="members"></div>
             <h3>Follow Us</h3>
             <div class="grid">
                 <div class="box">
@@ -986,49 +1191,47 @@
 
         <section class="page" id="outreach">
             <h2 data-n="03 / Outreach">Outreach</h2>
-            <p>Robotics is more fun when it's shared. Beyond building our robot, we get out into our community: learning from local organisations, teaching younger students to code and design, and raising funds together to keep the team going.</p>
+            <p class="mt-4 max-w-[62ch] text-[1.2rem] leading-relaxed">Robotics is more fun when it's shared. Beyond building our robot, we get out into our community: learning from local organisations, teaching younger students to code and design, and raising funds together to keep the team going.</p>
             <h3>Community Events</h3>
             <div class="grid">
-                <a class="box card-link" href="#honeyday-outreach">
-                    <img class="government-image" src="images/honey-day.jpg" loading="lazy"
-                         alt="Honey Day outreach">
-                    <h4>Honey Day Outreach</h4>
-                    <p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p>
+                <a class="box card-link group p-0" href="#honeyday-outreach">
+                    <div class="overflow-hidden rounded-t-[13px]"><img class="block aspect-[3/2] w-full object-cover transition duration-500 group-hover:scale-105" src="images/honey-day.jpg" loading="lazy" alt="Honey Day outreach"></div>
+                    <div class="p-6"><h4 class="text-[1.35rem]">Honey Day Outreach</h4>
+                    <p>Learned about the role of bees in ecosystems along with experimenting with bees and honey.</p></div>
                 </a>
-                <a class="box card-link" href="#stonehill-government-school">
-                    <img class="government-image" src="images/government-school.jpg" loading="lazy"
-                        alt="Stonehill Government School outreach">
-                    <h4>Stonehill Government School</h4>
-                    <p>Brought FIRST and FTC to our local government school, teaching CAD modelling, 3D printing and Scratch coding to around 75 students.</p>
+                <a class="box card-link group p-0" href="#stonehill-government-school">
+                    <div class="overflow-hidden rounded-t-[13px]"><img class="block aspect-[3/2] w-full object-cover object-top transition duration-500 group-hover:scale-105" src="images/government-school.jpg" loading="lazy" alt="Stonehill Government School outreach"></div>
+                    <div class="p-6"><h4 class="text-[1.35rem]">Stonehill Government School</h4>
+                    <p>Brought FIRST and FTC to our local government school, teaching CAD modelling, 3D printing and Scratch coding to around 75 students.</p></div>
                 </a>
             </div>
 
             <h3>Outreach Impact</h3>
-            <div class="grid">
-                <div class="box center">
-                    <h4>3</h4>
-                    <p>Events held</p>
+            <div class="grid grid-cols-3 gap-2 md:gap-5">
+                <div class="box center px-3 py-6 text-center md:p-9">
+                    <h4 class="text-5xl md:text-7xl">3</h4>
+                    <p class="text-[.95rem] leading-tight md:text-[1.05rem]">Events held</p>
                 </div>
-                <div class="box center">
-                    <h4>~75</h4>
-                    <p>Students reached</p>
+                <div class="box center px-3 py-6 text-center md:p-9">
+                    <h4 class="text-5xl md:text-7xl">~75</h4>
+                    <p class="text-[.95rem] leading-tight md:text-[1.05rem]">Students reached</p>
                 </div>
-                <div class="box center">
-                    <h4>10</h4>
-                    <p>Hours volunteered</p>
+                <div class="box center px-3 py-6 text-center md:p-9">
+                    <h4 class="text-5xl md:text-7xl">10</h4>
+                    <p class="text-[.95rem] leading-tight md:text-[1.05rem]">Hours volunteered</p>
                 </div>
             </div>
             <h3>Fundraising</h3>
-            <div class="grid" style="grid-template-columns: 1fr;">
-                <a class="box card-link" href="#bake-sale">
-                    <img class="wide-image" src="images/bakesale.jpeg" loading="lazy" alt="Team members selling baked goods and 3D-printed items at the bake sale">
-                    <h4>Bake Sale</h4>
-                    <p>We sold donuts and brownies alongside small 3D-printed toys and resin-cut pieces made by the team, raising money for our robot's parts.</p>
+            <div class="grid grid-cols-1">
+                <a class="box card-link group p-0" href="#bake-sale">
+                    <div class="overflow-hidden rounded-t-[13px]"><img class="wide-image m-0 transition duration-500 group-hover:scale-105" src="images/bakesale.jpeg" loading="lazy" alt="Team members selling baked goods and 3D-printed items at the bake sale"></div>
+                    <div class="p-6"><h4 class="text-[1.35rem]">Bake Sale</h4>
+                    <p>We sold donuts and brownies alongside small 3D-printed toys and resin-cut pieces made by the team, raising money for our robot's parts.</p></div>
                 </a>
             </div>
-            <div class="grid" style="grid-template-columns: 1fr; margin-top: 14px;">
-                <div class="box center">
-                    <h4>₹10,520</h4>
+            <div class="grid mt-5 grid-cols-1">
+                <div class="box center text-center md:p-9">
+                    <h4 class="text-5xl md:text-7xl">₹10,520</h4>
                     <p>Total funds raised</p>
                 </div>
             </div>
@@ -1047,7 +1250,7 @@
         </section>
 
         <section class="page" id="honeyday-outreach">
-            <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
+            <p class="m-0 mb-7"><a href="#outreach" class="mono rounded-full border border-line bg-white/5 px-4 py-1.5 text-[.82rem] no-underline hover:border-tiger">← Back to Outreach</a></p>
             <h2 data-n="03 / Honey Day">Honey Day Outreach</h2>
             <div class="event-image-pair">
                 <img src="images/honeyaarik.jpg" loading="lazy" alt="A team member holding up a honeycomb frame covered in bees at the Honey Day farm">
@@ -1064,7 +1267,7 @@
         </section>
 
         <section class="page" id="stonehill-government-school">
-            <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
+            <p class="m-0 mb-7"><a href="#outreach" class="mono rounded-full border border-line bg-white/5 px-4 py-1.5 text-[.82rem] no-underline hover:border-tiger">← Back to Outreach</a></p>
             <h2 data-n="03 / Outreach">Stonehill Government School</h2>
             <div class="event-image-pair tall">
                 <img src="images/scratch1.jpg" loading="lazy" alt="A team member helping a student with Scratch coding on a tablet">
@@ -1085,7 +1288,7 @@
         </section>
 
         <section class="page" id="bake-sale">
-            <p style="margin: 0 0 24px;"><a href="#outreach" class="mono" style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">← Back to Outreach</a></p>
+            <p class="m-0 mb-7"><a href="#outreach" class="mono rounded-full border border-line bg-white/5 px-4 py-1.5 text-[.82rem] no-underline hover:border-tiger">← Back to Outreach</a></p>
             <h2 data-n="03 / Fundraising">Bake Sale</h2>
             <div class="event-image-pair">
                 <img src="images/bakesale.jpeg" loading="lazy" alt="Team members selling baked goods and 3D-printed items at the bake sale">
@@ -1096,46 +1299,43 @@
                 <p>We ran a bake sale to raise funds for our robot's parts. Alongside baked goods, donuts and brownies, we sold small 3D-printed toys and resin-cut pieces that the team made ourselves.</p>
             </div>
             <h3>What We Raised</h3>
-            <div class="box center">
-                <h4>₹10,520</h4>
+            <div class="box center text-center md:p-9">
+                <h4 class="text-5xl md:text-7xl">₹10,520</h4>
                 <p>Total funds raised for robot parts</p>
             </div>
         </section>
 
         <section class="page" id="seasons">
             <h2 data-n="04 / Seasons">Season Archives</h2>
-            <div class="grid">
-                <a class="box card-link" href="#beetron-2026">
-                    <div class="ph season-image-placeholder">[ BEETRON robot image ]</div><span class="tag">Current</span>
-                    <h4>2026 – 2027</h4>
-                    <p>Robot: BEETRON</p>
+            <div class="grid mt-9">
+                <a class="box card-link group p-0" href="#beetron-2026">
+                    <div class="ph season-image-placeholder m-0 h-[460px] rounded-b-none border-0">[ BEETRON robot image ]</div>
+                    <div class="p-6"><span class="tag">Current</span>
+                    <h4 class="font-display text-4xl font-extrabold leading-none">2026 – 2027</h4>
+                    <p>Robot: BEETRON</p></div>
                 </a>
-                <a class="box card-link" href="#decode-2025">
-                    <img class="season-robot-image" src="images/tigress.jpg" alt="Tigress robot">
-                    <span class="tag">2025</span>
-                    <h4>2025 – DECODE</h4>
-                    <p>Robot: Tigress · Rookie season</p>
+                <a class="box card-link group p-0" href="#decode-2025">
+                    <div class="overflow-hidden rounded-t-[13px]"><img class="season-robot-image m-0 block h-[460px] transition duration-500 group-hover:scale-105" src="images/tigress.jpg" alt="Tigress robot"></div>
+                    <div class="p-6"><span class="tag">2025</span>
+                    <h4 class="font-display text-4xl font-extrabold leading-none">2025 – DECODE</h4>
+                    <p>Robot: Tigress · Rookie season</p></div>
                 </a>
             </div>
         </section>
 
         <section class="page" id="decode-2025">
-            <p style="margin: 0 0 24px;">
-                <a href="#seasons" class="mono"
-                    style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">←
-                    Back to Season Archives</a>
-            </p>
+            <p class="m-0 mb-7"><a href="#seasons" class="mono rounded-full border border-line bg-white/5 px-4 py-1.5 text-[.82rem] no-underline hover:border-tiger">← Back to Season Archives</a></p>
 
             <h2 data-n="04 / 2025 — DECODE">Tigress</h2>
 
-            <div class="hero" style="padding-top: 10px;">
-                <div class="box" style="padding: 0; overflow: hidden;">
-                    <img class="robot-image" src="images/tigress.jpg" alt="Tigress robot" style="margin: 0;">
+            <div class="hero pt-6 md:grid-cols-[.8fr_1fr]">
+                <div class="box overflow-hidden p-0">
+                    <img class="robot-image m-0 aspect-[7/8] object-cover" src="images/tigress.jpg" alt="Tigress robot">
                 </div>
                 <div>
                     <span class="tag">2025 Season Robot · Our Rookie Season</span>
-                    <h4 style="font-size: 1.4rem; margin-bottom: 10px;">Built for DECODE</h4>
-                    <p style="max-width: none;">
+                    <h4 class="mb-3 mt-2 font-display text-5xl font-extrabold leading-none">Built for DECODE</h4>
+                    <p class="max-w-none">
                         DECODE was our very first FIRST Tech Challenge season. Nineteen students from Grades 6 to 11 at
                         Stonehill International School, Bangalore, came together with mentoring from Collins Aerospace to
                         design, build and program Tigress, a robot that drives with an arcade drive and scores by
@@ -1146,13 +1346,13 @@
             </div>
 
             <h3>The Story</h3>
-            <div class="box">
+            <div class="box gap-12 md:columns-2 md:p-10 [&>p+p]:mt-5">
                 <p>
                     At the start of the season, progress was slow. We did not yet have a clear picture of what our robot
                     should look like or how it would play the game, so we stepped back and studied the problem first. We
                     analysed the DECODE rules and scoring to work out the core tasks a successful robot had to do, and
                     those requirements guided every design decision that followed.
-                </p><br>
+                </p>
                 <p>
                     Next came whiteboard brainstorming sessions where every member pitched mechanism ideas. Instead of
                     locking in a design straight away, we sketched and compared several concepts, then ran trade-off
@@ -1160,7 +1360,7 @@
                     construction and scoring value. Again and again, simpler mechanisms won because they were more
                     reliable and took less time to build and tune. We modelled the full robot in CAD to check fit and
                     clearances before cutting a single part.
-                </p><br>
+                </p>
                 <p>
                     Once building began, we tested each subsystem on its own before putting it on the robot. Our launcher
                     is a good example of this trial and error. Our first 3D-printed plastic ramp launched the ball too
@@ -1168,7 +1368,7 @@
                     ball exactly the speed it needed. We also replaced the original 19:1 gearing with a 1:1 ratio using
                     custom 3D-printed gears, based on motor performance calculations, which made the launcher reach
                     speed more efficiently and shoot more consistently.
-                </p><br>
+                </p>
                 <p>
                     Programming was the backbone of the robot, and many of us were new to Java and the FTC starter code.
                     We learned together through peer teaching, shared resources and group debugging sessions, testing
@@ -1218,22 +1418,18 @@
         </section>
 
         <section class="page" id="beetron-2026">
-            <p style="margin: 0 0 24px;">
-                <a href="#seasons" class="mono"
-                    style="text-decoration: none; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;">←
-                    Back to Season Archives</a>
-            </p>
+            <p class="m-0 mb-7"><a href="#seasons" class="mono rounded-full border border-line bg-white/5 px-4 py-1.5 text-[.82rem] no-underline hover:border-tiger">← Back to Season Archives</a></p>
 
             <h2 data-n="04 / 2026 – 2027">BEETRON</h2>
 
-            <div class="hero" style="padding-top: 10px;">
-                <div class="box" style="padding: 0; overflow: hidden;">
-                    <div class="ph sq">[ BEETRON robot image ]</div>
+            <div class="hero pt-6">
+                <div class="box overflow-hidden p-0">
+                    <div class="ph m-0 border-0">[ BEETRON robot image ]</div>
                 </div>
                 <div>
                     <span class="tag">Current Season Robot</span>
-                    <h4 style="font-size: 1.4rem; margin-bottom: 10px;">Built for 2026 – 2027</h4>
-                    <p style="max-width: none;">
+                    <h4 class="mb-3 mt-2 font-display text-5xl font-extrabold leading-none">Built for 2026 – 2027</h4>
+                    <p class="max-w-none">
                         Placeholder: Write a short intro about BEETRON, the team's current FIRST Tech Challenge robot.
                     </p>
                 </div>
@@ -1275,10 +1471,10 @@
 
         <section class="page" id="sponsors">
             <h2 data-n="05 / Sponsors">Our Sponsors</h2>
-            <p>Behind every robot we build are people who believe in what students can do. We are deeply grateful to the organisations that make our season possible.</p>
+            <p class="mt-4 max-w-[62ch] text-[1.2rem] leading-relaxed">Behind every robot we build are people who believe in what students can do. We are deeply grateful to the organisations that make our season possible.</p>
 
             <h3>2026 – 2027 Season Sponsor</h3>
-            <div class="box sponsor-feature">
+            <div class="box sponsor-feature md:p-12">
                 <div class="sponsor-name">
                     <span class="tag">Season Sponsor</span>
                     <h4>Collins Aerospace</h4>
@@ -1307,8 +1503,8 @@
             </div>
 
             <h3>Thank You</h3>
-            <div class="box center">
-                <p>To everyone at Collins Aerospace: thank you for investing your time, expertise and trust in a team of students. You have shown us what engineering looks like beyond the competition field, and we are working hard to make you proud.</p>
+            <div class="box center text-center md:p-12">
+                <p class="mx-auto max-w-[62ch] text-[1.2rem] leading-relaxed text-white">To everyone at Collins Aerospace: thank you for investing your time, expertise and trust in a team of students. You have shown us what engineering looks like beyond the competition field, and we are working hard to make you proud.</p>
                 <p class="mono sponsor-sign">— The Innov8Tigers, FTC Team 31816</p>
             </div>
 
@@ -1321,12 +1517,12 @@
 
         <section class="page" id="support">
             <h2 data-n="06 / Support">Support Us</h2>
-            <p>Thank you for your interest in Innov8Tigers! Your support helps us keep pursuing excellence.</p>
+            <p class="mt-4 max-w-[62ch] text-[1.2rem] leading-relaxed">Thank you for your interest in Innov8Tigers! Your support helps us keep pursuing excellence.</p>
             <h3>Sponsorship Support</h3>
             <div class="grid">
-                <div class="box sponsor-tier tier-silver"><h4>Silver</h4><p class="price">₹10,000</p><p class="benefit">Social media shoutouts and website feature.</p></div>
-                <div class="box sponsor-tier tier-gold"><h4>Gold</h4><p class="price">₹20,000</p><p class="benefit">Logo on team shirts, banner, and robot chassis.</p></div>
-                <div class="box sponsor-tier tier-platinum"><h4>Platinum</h4><p class="price">₹40,000</p><p class="benefit">Title branding and VIP competition invitation.</p></div>
+                <div class="box sponsor-tier tier-silver justify-start overflow-hidden md:p-8"><h4>Silver</h4><p class="price font-display text-6xl font-extrabold leading-none">₹10,000</p><p class="benefit">Social media shoutouts and website feature.</p></div>
+                <div class="box sponsor-tier tier-gold justify-start overflow-hidden md:p-8"><h4>Gold</h4><p class="price font-display text-6xl font-extrabold leading-none">₹20,000</p><p class="benefit">Logo on team shirts, banner, and robot chassis.</p></div>
+                <div class="box sponsor-tier tier-platinum justify-start overflow-hidden md:p-8"><h4>Platinum</h4><p class="price font-display text-6xl font-extrabold leading-none">₹40,000</p><p class="benefit">Title branding and VIP competition invitation.</p></div>
             </div>
             <h3>How Your Support Helps</h3>
             <div class="grid">
@@ -1398,13 +1594,18 @@
             </div>
 
             <h3>Thank You for Your Support!</h3>
-            <div class="box center">
-                <p>Every bit of support helps us keep growing in FTC!</p>
+            <div class="box center text-center md:p-12">
+                <p class="text-[1.3rem] text-white">Every bit of support helps us keep growing in FTC!</p>
             </div>
         </section>
 
     </main>
-    <footer>© Innov8Tigers · FTC Team 31816 · <a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a> · <a href="https://www.instagram.com/innov8_tigers/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@Innov8Tigers" target="_blank" rel="noopener">YouTube</a></footer>
+    <footer>
+        <div class="mx-auto flex max-w-[1060px] flex-col items-center justify-between gap-5 py-5 md:flex-row">
+            <span class="flex items-center gap-3"><img src="images/logo-small.png?v=2" alt="" width="42" height="43">© Innov8Tigers · FTC Team 31816</span>
+            <span class="flex flex-wrap justify-center gap-x-7 gap-y-2 [&_a:hover]:text-tiger [&_a]:text-white [&_a]:no-underline"><a href="mailto:innov8tigers@stonehill.in">innov8tigers@stonehill.in</a> <a href="https://www.instagram.com/innov8_tigers/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.youtube.com/@Innov8Tigers" target="_blank" rel="noopener">YouTube</a></span>
+        </div>
+    </footer>
     <script>
         (function () {
             var roles = [
@@ -1425,8 +1626,19 @@
                 ["Syed Yahya", "Portfolio Team Member + Programming Team Member", "Contributes to team portfolio development and management and supports programming efforts", "Yahya-FTC.jpeg"],
             ];
             document.getElementById("members").innerHTML = roles.map(function (r) {
-                return '<div class="box"><img class="member-image" src="images/' + r[3] + '" alt="' + r[0] + '"><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p>' + r[2] + '</p></div>';
+                return '<div class="box group p-0"><div class="overflow-hidden rounded-t-[13px]"><img class="member-image m-0 h-[300px] transition-transform duration-500 group-hover:scale-105" src="images/' + r[3] + '" alt="' + r[0] + '"></div><div class="p-5"><h4>' + r[0] + '</h4><p class="role">' + r[1] + '</p><p class="text-[1rem] leading-normal">' + r[2] + '</p></div></div>';
             }).join("");
+            // members without a photo yet get their initials instead of a broken image
+            document.querySelectorAll("#members img").forEach(function (img) {
+                function initials() {
+                    var d = document.createElement("div");
+                    d.className = "initials grid h-[300px] place-items-center font-display text-8xl font-extrabold text-accent";
+                    d.setAttribute("aria-hidden", "true");
+                    d.textContent = img.alt.split(" ").map(function (w) { return w[0] }).join("").slice(0, 2);
+                    img.replaceWith(d)
+                }
+                if (img.complete && !img.naturalWidth) initials(); else img.addEventListener("error", initials)
+            });
             var nav = document.getElementById("nav"), ind = document.createElement("span"), header = document.querySelector("header");
             var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
             ind.className = "nav-ind"; nav.appendChild(ind); nav.classList.add("has-ind");
@@ -1452,9 +1664,9 @@
                 })
             }
             // centre the hero ring on the title letters, and vertically on the whole label/title/tagline block;
-            // the small nudge left lives in the .ring transform
+            // the small nudge left lives in the .hero-ring transform
             function placeRing() {
-                var ring = document.querySelector(".ring"), h1 = document.querySelector(".hero h1");
+                var ring = document.querySelector(".hero-ring"), h1 = document.querySelector(".hero h1");
                 if (!ring || !h1 || !h1.offsetParent) return;
                 var rg = document.createRange(); rg.selectNodeContents(h1);
                 var t = rg.getBoundingClientRect(), box = ring.parentNode.getBoundingClientRect();
@@ -1468,8 +1680,12 @@
             nav.addEventListener("scroll", moveInd);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
             var ids =["home", "about", "outreach", "honeyday-outreach", "stonehill-government-school", "bake-sale", "seasons", "decode-2025", "beetron-2026", "sponsors", "support"];
+            var claws = document.getElementById("claws"), current;
+            claws.addEventListener("animationend", function (e) { if (e.target.matches("i:last-child")) claws.classList.remove("go") });
             function show() {
                 var h = location.hash.slice(1); if (ids.indexOf(h) < 0) h = "home";
+                if (current && current !== h) { claws.classList.remove("go"); void claws.offsetWidth; claws.classList.add("go") }
+                current = h;
                 ids.forEach(function (i) { document.getElementById(i).classList.toggle("on", i === h) });
                 var navHash = h === "decode-2025" || h === "beetron-2026" ? "#seasons" : (h === "honeyday-outreach" || h === "stonehill-government-school" || h === "bake-sale" ? "#outreach" : "#" + h);
                 document.querySelectorAll("#nav a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === navHash) });
