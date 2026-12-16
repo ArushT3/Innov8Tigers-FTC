@@ -1725,10 +1725,10 @@
 
         (function () {
             var c = document.getElementById("sky"), x = c.getContext("2d"), W, H, stars = [], comets = [];
-            // mostly white and orange, with the logo's purple, cyan and lime as rarer accents
-            var cols = ["255,255,255", "255,255,255", "255,255,255", "255,122,0", "255,122,0", "158,68,247", "158,68,247", "107,224,238", "151,196,78"];
+            // an even mix of white and the team colours: orange, purple, cyan and lime
+            var cols = ["255,255,255", "255,255,255", "255,122,0", "255,122,0", "176,109,252", "176,109,252", "107,224,238", "107,224,238", "151,196,78", "151,196,78"];
             var cometCols = ["255,122,0", "255,122,0", "107,224,238", "158,68,247"];
-            function size() { W = c.width = innerWidth; H = c.height = innerHeight; stars = []; for (var i = 0; i < Math.min(90, W * H / 14000); i++)stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .3, p: Math.random() * 6, s: Math.random() * .03 + .01, c: cols[Math.floor(Math.random() * cols.length)] }) }
+            function size() { W = c.width = innerWidth; H = c.height = innerHeight; stars = []; for (var i = 0; i < Math.min(160, W * H / 8000); i++)stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() < .12 ? Math.random() * .8 + 1.6 : Math.random() * 1.4 + .3, p: Math.random() * 6, s: Math.random() * .03 + .01, c: cols[Math.floor(Math.random() * cols.length)] }) }
             function spawn() { var big = Math.random() < .3; comets.push({ x: Math.random() * W * 1.2, y: -20, v: big ? 7 : 4 + Math.random() * 3, a: Math.PI * (.62 + Math.random() * .1), l: big ? 200 : 110, w: big ? 1.8 : 1, c: cometCols[Math.floor(Math.random() * cometCols.length)] }) }
             function draw() {
                 x.clearRect(0, 0, W, H);
