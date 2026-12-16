@@ -1733,7 +1733,7 @@
             function draw() {
                 x.clearRect(0, 0, W, H);
                 stars.forEach(function (t) { t.p += t.s; x.fillStyle = "rgba(" + t.c + "," + (.15 + .45 * Math.abs(Math.sin(t.p))) + ")"; x.beginPath(); x.arc(t.x, t.y, t.r, 0, 6.3); x.fill() });
-                if (Math.random() < .008 && comets.length < 2) spawn();
+                if (Math.random() < .016 && comets.length < 3) spawn();
                 comets = comets.filter(function (m) {
                     m.x += Math.cos(m.a) * m.v; m.y += Math.sin(m.a) * m.v;
                     var tx = m.x - Math.cos(m.a) * m.l, ty = m.y - Math.sin(m.a) * m.l, g = x.createLinearGradient(m.x, m.y, tx, ty);
