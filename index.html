@@ -310,6 +310,37 @@
             }
         }
 
+        /* scroll reveal: blocks below the fold wait hidden and rise in as they scroll into view (classes set in the script) */
+        .page.on .rv {
+            opacity: 0;
+            animation: none
+        }
+
+        .page.on .rv.in {
+            opacity: 1;
+            animation: reveal .8s var(--ease) backwards;
+            animation-delay: var(--d, 0ms)
+        }
+
+        /* a hidden section label draws its trace line when it appears, not on page open */
+        .page.on h3.rv::after {
+            animation: none;
+            transform: scaleX(0)
+        }
+
+        .page.on h3.rv.in::after {
+            animation: draw .9s var(--ease) both;
+            animation-delay: calc(var(--d, 0ms) + .25s)
+        }
+
+        @keyframes reveal {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97);
+                filter: blur(6px)
+            }
+        }
+
         /* headings "lock on" like the chromatic edge on the logo lettering */
         .page.on>h2,
         .page.on .hero h1 {
@@ -1664,22 +1695,54 @@
                 ind.style.width = a.offsetWidth + "px";
                 ind.style.transform = "translate(" + a.offsetLeft + "px," + (a.offsetTop + a.offsetHeight - 2) + "px)"
             }
-            // stagger the page-open sequence and count stat numbers up from zero
+            // count a stat number up from zero; keeps any symbols around the number (₹, ~, +) and its comma grouping
+            function countUp(h) {
+                var end = h.dataset.n || h.textContent.trim(), m = end.match(/^(\D*)(\d[\d,]*)(\D*)$/); if (!m) return;
+                h.dataset.n = end; var t0 = performance.now() + 250, dur = 900, to = +m[2].replace(/,/g, ""), comma = m[2].indexOf(",") >= 0;
+                (function tick(t) {
+                    var k = Math.max(0, Math.min(1, (t - t0) / dur)), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+                    h.textContent = m[1] + (comma ? v.toLocaleString("en-IN") : v) + m[3];
+                    if (k < 1) requestAnimationFrame(tick)
+                })(t0)
+            }
+            // stagger the page-open sequence, set up the scroll reveal, and count visible stat numbers up
             function enter(page) {
                 Array.prototype.forEach.call(page.children, function (el, n) { el.style.setProperty("--i", Math.min(n, 9)) });
                 header.classList.remove("pulse"); void header.offsetWidth; header.classList.add("pulse");
                 if (still) return;
-                page.querySelectorAll(".center h4").forEach(function (h) {
-                    // keeps any symbols around the number (₹, ~, +) and its comma grouping
-                    var end = h.dataset.n || h.textContent.trim(), m = end.match(/^(\D*)(\d[\d,]*)(\D*)$/); if (!m) return;
-                    h.dataset.n = end; var t0 = performance.now() + 250, dur = 900, to = +m[2].replace(/,/g, ""), comma = m[2].indexOf(",") >= 0;
-                    (function tick(t) {
-                        var k = Math.max(0, Math.min(1, (t - t0) / dur)), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
-                        h.textContent = m[1] + (comma ? v.toLocaleString("en-IN") : v) + m[3];
-                        if (k < 1) requestAnimationFrame(tick)
-                    })(t0);
+                reveal(page);
+                page.querySelectorAll(".center h4").forEach(function (h) { if (!h.closest(".rv")) countUp(h) })
+            }
+            // scroll reveal (every page but Seasons, which is short): anything that starts below the screen stays
+            // hidden until it scrolls up into view. Cards side by side in a grid come in one after another, and a
+            // stat counts up when it appears. Anything already scrolled past is shown too, so nothing gets stuck hidden.
+            var pending = [];
+            function reveal(page) {
+                page.querySelectorAll(".rv").forEach(function (el) { el.classList.remove("rv", "in") });
+                pending = [];
+                if (page.id === "seasons") return;
+                var units = [];
+                Array.prototype.forEach.call(page.children, function (el) {
+                    if (!el.matches(".panels, .grid-cols-2, .event-image-pair, .grid:not(.box)")) { units.push([el, 0]); return }
+                    var col = 0, top;
+                    Array.prototype.forEach.call(el.children, function (k) { col = k.offsetTop === top ? col + 1 : 0; top = k.offsetTop; units.push([k, col]) })
+                });
+                units.forEach(function (u) {
+                    if (u[0].getBoundingClientRect().top + scrollY < innerHeight * .9) return;
+                    u[0].style.setProperty("--d", Math.min(u[1], 4) * 110 + "ms"); u[0].classList.add("rv"); pending.push(u[0])
                 })
             }
+            function check() {
+                if (pending.length) pending = pending.filter(function (el) {
+                    if (el.getBoundingClientRect().top > innerHeight * .88) return true;
+                    el.classList.add("in"); el.querySelectorAll(".center h4").forEach(countUp);
+                    return false
+                })
+            }
+            addEventListener("scroll", check, { passive: true });
+            addEventListener("resize", check);
+            // photos load late and push things down, so measure again once everything is in
+            addEventListener("load", function () { if (!still && scrollY < 50) reveal(document.getElementById(current)) });
             // centre the hero ring on the title letters, and vertically on the whole label/title/tagline block;
             // the small nudge left lives in the .hero-ring transform
             function placeRing() {

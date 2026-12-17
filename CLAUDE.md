@@ -60,6 +60,9 @@ Social links appear in two places: the About section and the `<footer>`. Update 
 - Paragraph breaks inside a `.box` use `</p><br><p>`.
 - The claw slash (`#claws`, played by `show()` when the page changes) and the claw mark on the mission card are the site's
   signature. Keep them to those two places.
+- Scroll reveal (`reveal()`/`check()` in the script): on every page except Seasons, blocks that start below the screen
+  stay hidden until scrolled into view. Children of `.grid`, `.panels`, `.grid-cols-2` and `.event-image-pair` come in
+  one after another, and `.center h4` stats count up when they appear. Nothing extra is needed when adding content.
 - Keep it mobile-friendly. Check narrow widths after layout changes (the nav scrolls horizontally on phones).
 
 ## Content facts
